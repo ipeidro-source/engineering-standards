@@ -1,0 +1,40 @@
+# CI
+
+1. **GitHub Actions**, one entry workflow `.github/workflows/ci.yml` triggered by
+   `pull_request` to `main`, `push` to `main`, `workflow_dispatch` and `workflow_call`
+   (used by the release workflow).
+2. **Single required gate**: a final job named `CI result` that runs with `always()`,
+   needs every other job and fails on any required failure, cancellation or unexpected
+   skip. Branch protection requires only this check.
+3. **Change detection** (`scripts/ci_policy.py`, standard library only): a closed
+   allowlist of documentation-only paths may skip heavy jobs. Anything unknown,
+   uncertain (missing SHA, shallow history, empty diff, Git error) or any workflow /
+   dependency / toolchain change runs full validation. Manual, reusable and release
+   runs always run full validation. The policy has its own unit tests run first.
+   The script is **copied verbatim and versioned**: its header carries
+   `# engineering-standards ci_policy vX.Y.Z`, the project-specific allowlist lives in
+   `.github/ci-policy.toml` (never in the script), and `Workflow validation` checks the
+   script's SHA-256 against `tools/ci-policy/SHA256SUMS` from the standard. Any local
+   edit fails CI; changes come only through `copier update`.
+4. **Mandatory jobs** (per active profile): format check, lint, type check, unit tests,
+   integration tests where applicable, build/package, and `Workflow validation`
+   (actionlint with a checksum-verified binary).
+5. **Platforms**: the matrix covers every target OS the product supports. Linux results
+   never stand in for Windows GUI/packaging evidence.
+6. **Runners**: explicit versioned labels (`ubuntu-24.04`, `windows-2025`). No `*-latest`,
+   also in release workflows. Reviewed quarterly.
+7. **Actions** pinned by full commit SHA with a `# vX.Y.Z` comment; JavaScript actions
+   must run on a supported Node runtime. Dependabot updates them.
+8. **Hardening**: top-level `permissions: contents: read`; write permissions only on the
+   job that needs them; `actions/checkout` with `persist-credentials: false`;
+   `timeout-minutes` on every job; PR runs cancel superseded runs, push/dispatch never.
+9. **Toolchains** installed from the versions pinned in the repository (see profiles),
+   verified by checksum when downloaded outside a package manager.
+10. **Coverage**: measured on every run and shown in the job summary, with no absolute
+    threshold. Rule: **coverage must not decrease relative to `main`**. Each push to
+    `main` uploads a `coverage-baseline` artifact (line and branch %); PR runs download
+    the latest baseline and fail if line or branch coverage drops by more than 0.1
+    percentage points. A missing baseline (first run) passes with a warning. A justified
+    drop (e.g. deleting well-tested code) is accepted only when the owner adds the label
+    `coverage:accepted-drop`, and the reason is stated in the PR.
+11. **CI is a verification gate, not an edit-test loop**: validate locally first.
