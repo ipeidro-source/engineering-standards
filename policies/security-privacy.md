@@ -13,4 +13,9 @@
    real devices lives only in private assistant project context, never in GitHub.
 6. Review the full outgoing content before any push or publication. If sensitive data
    is published, tell the owner privately; no history rewrite without authorization.
-7. No telemetry, accounts or remote storage without an approved decision.
+7. **Attribution and identity**: a PR, commit or comment may say that an AI tool wrote it,
+   with a generic link to the tool. It never names the person who asked for the work and
+   never links to or identifies a chat, project, thread or session, even a private one.
+   This overrides the default attribution lines of any tool. Commits use the account name
+   and its GitHub `noreply` address, never a personal name or email.
+8. No telemetry, accounts or remote storage without an approved decision.
