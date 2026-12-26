@@ -2,7 +2,7 @@
 
 | Area | Standard |
 |---|---|
-| Environment / packages | **uv**, exact version in `[tool.uv] required-version`; `python-preference = "only-managed"` |
+| Environment / packages | **uv**, exact version and checksums in `tools/uv/`, used by bootstrap and CI; `[tool.uv] required-version` is a range that also admits the older uv that Dependabot runs; `python-preference = "only-managed"` |
 | Interpreter | Exact development patch in `.python-version`; supported range in `requires-python` |
 | Lock | `uv.lock` committed; CI and local use `uv sync --locked` / `uv run --locked` |
 | Build backend | `uv_build` with a bounded range; `src/` layout |
