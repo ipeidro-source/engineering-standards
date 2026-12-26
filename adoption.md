@@ -30,5 +30,5 @@ Baseline inventory: 2026-12-19, reviewed on 2026-12-26.
 | Applied version | **v1.1.0**, complete since 2026-12-26 (its decision 0001). |
 | Exception: distributed documents | `docs/PRIVACY.md`, `docs/THIRD_PARTY.md` and `docs/UNINSTALL.md` keep their names because they ship with the executable. |
 | Exception: types | mypy allows subclassing the untyped CustomTkinter classes in the four GUI modules. |
-| Pending | The new release workflow has not published yet: v0.3.1 will be its first run. The instructions of its Claude project are empty. |
-| Candidates for shared files | `scripts/check_coverage.py` with its CI job, `scripts/bootstrap.ps1`, `.vscode/` and the packaging and release scripts. |
+| Pending | The new release workflow has not published yet: v0.3.1 will be its first run. The instructions of its Claude project are empty. The common bootstrap of v1.2.0 is not applied yet. |
+| Candidates for shared files | `scripts/check_coverage.py` with its CI job, `.vscode/` and the packaging and release scripts. |
