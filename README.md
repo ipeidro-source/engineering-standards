@@ -1,6 +1,6 @@
 # Engineering Standards
 
-Version: **1.1.0** · Owner: repository owner
+Version: **1.2.0** · Owner: repository owner
 
 Common, versioned engineering policies for the owner's personal repositories, plus
 language profiles and a project template. Projects adopt a tagged version and record
@@ -13,8 +13,9 @@ it; deviations are explicit, justified exceptions.
 | `policies/` | Language-agnostic rules. Mandatory for every repository. |
 | `profiles/` | Toolchain rules per language (`python`, `cpp`, `node`). A repository applies only the profiles it uses. |
 | `shared/` | Files that repositories copy verbatim, at the same relative path. |
+| `shared-python/` | The same, only for repositories with the Python profile. |
 | `templates/` | Files that each repository copies and completes: `AGENTS.md`, `SECURITY.md`, CI policy settings, Issue forms and Claude project instructions. |
-| `template/` | *(planned, v1.2)* Copier template generating the repository skeleton. |
+| `template/` | *(planned, v1.3)* Copier template generating the repository skeleton. |
 | `adoption.md` | Applied version, exceptions and pending deviations per repository. |
 | `docs/decisions/` | Decisions taken for each version of the standard. |
 
@@ -25,12 +26,12 @@ it; deviations are explicit, justified exceptions.
    - MAJOR: a rule that makes compliant repositories non-compliant.
    - MINOR: new rule or profile that existing repositories may adopt progressively.
    - PATCH: wording, links, clarifications.
-3. New project *(from v1.2)*: `uvx copier copy --vcs-ref vX.Y.Z gh:ipeidro-source/engineering-standards <dir>`,
+3. New project *(from v1.3)*: `uvx copier copy --vcs-ref vX.Y.Z gh:ipeidro-source/engineering-standards <dir>`,
    selecting the languages it needs.
-4. Existing project *(from v1.2)*: `uvx copier update --vcs-ref vX.Y.Z` on a dedicated branch;
+4. Existing project *(from v1.3)*: `uvx copier update --vcs-ref vX.Y.Z` on a dedicated branch;
    the result is a normal reviewed PR. `.copier-answers.yml` records the applied version.
-   Until then, copy `shared/` and `templates/` from the tag by hand and record the version
-   in `AGENTS.md` and `adoption.md`.
+   Until then, copy `shared/`, the `shared-<language>/` of its profiles and `templates/`
+   from the tag by hand and record the version in `AGENTS.md` and `adoption.md`.
 5. Each repository is self-contained: its `AGENTS.md` and workflows never require reading
    this repository at run time. No cross-repository runtime dependencies.
 

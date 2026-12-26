@@ -14,7 +14,7 @@
 | Docstrings / API docs | Google style; MkDocs Material + mkdocstrings when a reference site is needed, built with `--strict`, published as CI artifact, never committed |
 | Version source | `[project].version` in `pyproject.toml`; code reads it via `importlib.metadata` (PyInstaller builds must bundle the distribution metadata, e.g. `copy_metadata`; verified by the packaged smoke test) |
 | Packaging (Windows apps) | PyInstaller in the `dev` group, run through `uv run`; CI tests the exact artifact it uploads |
-| Bootstrap | `scripts/bootstrap.(sh|ps1)`: install pinned uv if missing, `uv python install`, `uv sync --locked` |
+| Bootstrap | `scripts/bootstrap.sh` (Linux x64 and WSL2) and `scripts/bootstrap.ps1` (Windows x64), copied from `shared-python/`: install the pinned uv in `.tools/uv` if missing, the pinned Python and the locked packages, and run lint, format and types. `tools/system-commands.txt` lists, one per line, the system commands to warn about if they are missing. A clone is for one system: use separate ones for Windows and WSL |
 | Dependabot | ecosystem `uv` (+ `github-actions`) |
 
 ## Canonical commands

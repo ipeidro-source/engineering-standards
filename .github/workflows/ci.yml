@@ -70,10 +70,60 @@ jobs:
       - name: Validate the OpenSpec contract and schema
         run: python3 scripts/validate_openspec.py
 
+  bootstrap:
+    name: Bootstrap (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PROJECT: ${{ github.workspace }}/project
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create a project with the shared files
+        shell: bash
+        run: |
+          mkdir project
+          cp -r shared-python/. tests/python-project/. project/
+      # The second run must reuse the installation.
+      - name: Bootstrap twice on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          bash "$PROJECT/scripts/bootstrap.sh"
+          bash "$PROJECT/scripts/bootstrap.sh" --skip-checks | tee second.log
+          ! grep --quiet 'Installing uv' second.log
+      - name: Bootstrap twice on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          & "$env:PROJECT/scripts/bootstrap.ps1"
+          $second = & "$env:PROJECT/scripts/bootstrap.ps1" -SkipChecks 6>&1 | Out-String
+          Write-Host $second
+          if ($second -match 'Installing uv') { throw 'The second run installed uv again' }
+      - name: Reject a uv that does not match its checksum
+        shell: bash
+        run: |
+          rm -r project/.tools
+          sed -i -E 's/^[0-9a-f]{64}/'"$(printf '0%.0s' {1..64})"'/' project/tools/uv/SHA256SUMS
+          if [ "$RUNNER_OS" = Windows ]; then
+            command=(powershell -NoProfile -ExecutionPolicy Bypass -File project/scripts/bootstrap.ps1)
+          else
+            command=(bash project/scripts/bootstrap.sh)
+          fi
+          if "${command[@]}" > rejected.log 2>&1; then echo 'Accepted'; exit 1; fi
+          cat rejected.log
+          grep --quiet 'SHA-256 of uv' rejected.log
+
   ci-result:
     name: CI result
     if: ${{ always() }}
-    needs: [docs, workflows, shared]
+    needs: [docs, workflows, shared, bootstrap]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
