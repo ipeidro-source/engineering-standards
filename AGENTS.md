@@ -25,7 +25,7 @@ written in Spanish because it is pasted into the owner's chat projects.
 - Update `adoption.md` when a change creates new deviations.
 
 ## 6. Validation
-`python3 scripts/check_links.py` and actionlint (see `.github/workflows/ci.yml`).
+`python3 scripts/check_links.py`, the tests and checksums of `shared/`, and actionlint (see `.github/workflows/ci.yml`).
 Report exactly which checks ran.
 
 ## 7. Git, PRs and CI

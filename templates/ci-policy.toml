@@ -1,0 +1,22 @@
+# Project settings for scripts/ci_policy.py. Copy to .github/ci-policy.toml.
+
+# Exact paths that never need the heavy jobs. Do not list documents that ship with
+# the product. Any other path requires full validation.
+documentation = [
+  "README.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "SECURITY.md",
+  "docs/architecture.md",
+  "docs/development.md",
+  "docs/status.md",
+]
+
+# Every job that "CI result" needs, except "changes", and when it is required:
+#   always    on every run
+#   openspec  when openspec/ changes, and on full validation
+#   full      on full validation only
+[jobs]
+workflows = "always"
+openspec = "openspec"
+test = "full"

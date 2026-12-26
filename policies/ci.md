@@ -12,10 +12,11 @@
    dependency / toolchain change runs full validation. Manual, reusable and release
    runs always run full validation. The policy has its own unit tests run first.
    The script is **copied verbatim and versioned**: its header carries
-   `# engineering-standards ci_policy vX.Y.Z`, the project-specific allowlist lives in
-   `.github/ci-policy.toml` (never in the script), and `Workflow validation` checks the
-   script's SHA-256 against `tools/ci-policy/SHA256SUMS` from the standard. Any local
-   edit fails CI; changes come only through `copier update`.
+   `# engineering-standards ci_policy vX.Y.Z`. The documentation allowlist and the plan that
+   requires each job live in `.github/ci-policy.toml` (template:
+   `templates/ci-policy.toml`), never in the script. `Workflow validation` runs
+   `sha256sum --check --strict tools/ci-policy/SHA256SUMS` for the script and its tests.
+   Any local edit fails CI; changes come only from a new version of the standard.
 4. **Mandatory jobs** (per active profile): format check, lint, type check, unit tests,
    integration tests where applicable, build/package, and `Workflow validation`
    (actionlint with a checksum-verified binary).

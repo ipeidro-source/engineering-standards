@@ -4,7 +4,10 @@ Mandatory in every repository.
 
 1. **OpenSpec** CLI at the version pinned in `tools/openspec/version` with
    `tools/openspec/SHA256SUMS`; standalone binary, telemetry disabled, never a global install.
-2. **Schema** `platform-minimal` (copied from the standard; drift checked by blob hash in CI):
+   `scripts/install-openspec.sh` installs it in `.tools/openspec/<version>/openspec`
+   (Linux x64, including WSL2). Always call it by that path.
+2. **Schema** `platform-minimal` (copied from `shared/openspec/`; drift checked by blob hash
+   in CI with `scripts/validate_openspec.py`):
    `proposal.md` + delta `specs/`; `design.md` and `tasks.md` optional.
 3. `openspec/specs/` describes **current** behaviour; `openspec/changes/<id>/` describes
    proposed changes. Consolidation happens on the PR branch only after implementation

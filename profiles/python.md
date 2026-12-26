@@ -7,7 +7,7 @@
 | Lock | `uv.lock` committed; CI and local use `uv sync --locked` / `uv run --locked` |
 | Build backend | `uv_build` with a bounded range; `src/` layout |
 | Dependency groups | `dev` (tools), `docs` (if any), product extras only for real runtime options |
-| Format / lint | Ruff: `ruff format`, `ruff check` with `select = ["E", "F", "I", "UP", "B", "D1"]`, line length 100, Google docstring convention; tests exempt from `D1` |
+| Format / lint | Ruff: `ruff format`, `ruff check` with `select = ["E", "F", "I", "UP", "B", "D1"]`, `ignore = ["D105", "D107"]` (magic methods and `__init__`, documented in the class), line length 100, Google docstring convention; tests exempt from `D1` |
 | Types | **mypy `strict = true`** over `src`, `tests`, `scripts`; per-module overrides only for untyped third-party packages, with a comment |
 | Tests | pytest with `--strict-config --strict-markers`; markers `integration`, `gui` as needed; `tests/unit`, `tests/integration` |
 | Coverage | pytest-cov (line + branch), no absolute threshold; must not drop vs `main` (policies/ci.md) |
