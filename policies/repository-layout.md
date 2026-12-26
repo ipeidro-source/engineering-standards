@@ -20,7 +20,7 @@ Common to every repository (profile files added per language):
 │   ├── tasks.json            # "Bootstrap environment", "Validate", "Build" tasks
 │   └── launch.json           # debug configurations
 ├── .github/
-│   ├── ci-policy.toml        # project allowlist for scripts/ci_policy.py
+│   ├── ci-policy.toml        # project settings for scripts/ci_policy.py
 │   ├── dependabot.yml
 │   ├── pull_request_template.md
 │   ├── ISSUE_TEMPLATE/{bug.yml,feature.yml,tech-debt.yml,config.yml}

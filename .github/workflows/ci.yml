@@ -47,10 +47,33 @@ jobs:
       - name: Validate workflows
         run: '"$RUNNER_TEMP/actionlint" -color'
 
+  shared:
+    name: Shared files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: shared
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the CI policy checksums
+        run: sha256sum --check --strict tools/ci-policy/SHA256SUMS
+      - name: Test the CI policy
+        run: python3 -m unittest discover -s tests -v
+      - name: Check the CI policy template
+        run: python3 -c "import sys; sys.path.insert(0, 'scripts'); import ci_policy; ci_policy.parse_policy(open('../templates/ci-policy.toml', encoding='utf-8').read())"
+      - name: Install verified OpenSpec
+        run: bash scripts/install-openspec.sh
+      - name: Validate the OpenSpec contract and schema
+        run: python3 scripts/validate_openspec.py
+
   ci-result:
     name: CI result
     if: ${{ always() }}
-    needs: [docs, workflows]
+    needs: [docs, workflows, shared]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
