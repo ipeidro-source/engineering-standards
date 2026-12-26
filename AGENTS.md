@@ -34,4 +34,5 @@ Conventional Commits PR titles. Never merge, tag, force-push or rewrite history.
 ## 8. Security and privacy
 Never publish personal or employment details, device names, OS usernames, private paths,
 private IPs or hostnames, account identifiers or credentials. Use neutral identifiers
-(`DEV-01`, `DEV-02`); their mapping never appears in GitHub.
+(`DEV-01`, `DEV-02`); their mapping never appears in GitHub. AI attribution is generic: no
+requester name and no links to chats, projects or sessions (`policies/security-privacy.md`).

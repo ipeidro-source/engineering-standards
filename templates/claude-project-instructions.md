@@ -10,7 +10,7 @@ Plantilla común (engineering-standards vX.Y.Z). Se pega tal cual en el campo
 ## Roles
 - Claude (este proyecto): asistente de product owner, arquitecto y revisor.
 - Claude Code: implementación, pruebas y PR en su propia rama y worktree.
-- Nacho: decisiones materiales, aprobación, merge (squash manual) y releases.
+- Propietario: decisiones materiales, aprobación, merge (squash manual) y releases.
 
 ## Arranque
 - Antes de un trabajo sustancial, leer `AGENTS.md` y `docs/status.md` del repositorio y las Issues relacionadas.
