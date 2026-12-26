@@ -27,6 +27,8 @@ Baseline inventory: 2026-12-19, reviewed on 2026-12-26.
 
 | Item | State |
 |---|---|
-| Applied version | none yet; adoption in progress since 2026-12-26, before other repositories |
-| Deviations | pip → uv; no Dependabot; Ruff minimal and mypy non-strict; duplicated version source; release uses `windows-latest`, rebuilds/repackages after testing and uses a third-party publish action by tag; `persist-credentials` missing in some jobs; PR trigger on all branches; ruleset strict=false and allows merge/rebase; tests can contact YouTube and one is not deterministic (its Issue #11); Claude project instructions empty; no `SECURITY.md`. |
-| Strengths to keep | `CI result` with the most complete change policy, OpenSpec validation with verified contract. |
+| Applied version | **v1.1.0**, complete since 2026-12-26 (its decision 0001). |
+| Exception: distributed documents | `docs/PRIVACY.md`, `docs/THIRD_PARTY.md` and `docs/UNINSTALL.md` keep their names because they ship with the executable. |
+| Exception: types | mypy allows subclassing the untyped CustomTkinter classes in the four GUI modules. |
+| Pending | The new release workflow has not published yet: v0.3.1 will be its first run. The instructions of its Claude project are empty. |
+| Candidates for shared files | `scripts/check_coverage.py` with its CI job, `scripts/bootstrap.ps1`, `.vscode/` and the packaging and release scripts. |
