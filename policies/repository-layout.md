@@ -18,7 +18,7 @@ Common to every repository (profile files added per language):
 │   ├── extensions.json       # recommended extensions (team onboarding)
 │   ├── settings.json         # formatter/linter/test wiring, no personal settings
 │   ├── tasks.json            # "Bootstrap environment", "Validate", "Build" tasks
-│   └── launch.json           # debug configurations
+│   └── launch.json           # debug configurations; only if the project has an application to start
 ├── .github/
 │   ├── ci-policy.toml        # project settings for scripts/ci_policy.py
 │   ├── dependabot.yml
@@ -43,8 +43,20 @@ Common to every repository (profile files added per language):
 
 Clone, open in VS Code, accept the recommended extensions and run the task
 **Bootstrap environment** (it calls `scripts/bootstrap.*`, installs only pinned tool
-versions and ends with a validation summary). Automatic tasks on folder open stay off
+versions and ends with a validation summary). When the locked dependencies change, close
+VS Code and run the script from another terminal: the Ruff and mypy extensions run from
+`.venv` and can keep its files in use. Automatic tasks on folder open stay off
 (VS Code disables them by default for security). Linux-only projects may add a
 `.devcontainer/`; Windows desktop projects use the bootstrap script.
+
+## Editor configuration
+
+`.vscode/` is versioned so that every clone uses the same extensions, interpreter, tests and
+formatter, with the Ruff and mypy versions of the project. It never holds personal settings.
+
+New terminals find the pinned uv because `settings.json` puts `.tools/uv` first in PATH. This
+works on Windows and Linux and is enough for most projects. A stricter terminal script is a
+justified exception, for example when several agents work at the same time in worktrees of
+one clone.
 
 Script names use snake_case; documents use kebab-case; no numeric prefixes.

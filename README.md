@@ -1,6 +1,6 @@
 # Engineering Standards
 
-Version: **1.4.0** · Owner: repository owner
+Version: **1.4.1** · Owner: repository owner
 
 Common, versioned engineering policies for the owner's personal repositories, plus
 language profiles and a project template. Projects adopt a tagged version and record
