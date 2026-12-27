@@ -5,7 +5,9 @@
    (used by the release workflow).
 2. **Single required gate**: a final job named `CI result` that runs with `always()`,
    needs every other job and fails on any required failure, cancellation or unexpected
-   skip. Branch protection requires only this check.
+   skip. Branch protection requires only this check. The other jobs that must run even if
+   an earlier one fails use `!cancelled()`, never `always()`: with `always()` a superseded
+   run does not stop, and the new one waits for it.
 3. **Change detection** (`scripts/ci_policy.py`, standard library only): a closed
    allowlist of documentation-only paths may skip heavy jobs. Anything unknown,
    uncertain (missing SHA, shallow history, empty diff, Git error) or any workflow /

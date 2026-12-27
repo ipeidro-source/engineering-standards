@@ -14,6 +14,8 @@ and, in private repositories, Actions minutes, but finds almost nothing.
   to a branch. Pull requests, manual runs, reusable runs and releases still run them.
 - Any doubt about the changes still requires every job, also on a push.
 - Jobs that measure coverage stay in `full`, because the push to `main` sets the baseline.
+- Only `CI result` uses `always()`. The jobs that depend on the plan use `!cancelled()`,
+  so that a superseded run stops at once.
 - The Copier template moves to v1.4.
 
 ## Consequences
