@@ -11,9 +11,11 @@
    the fixed structure of `templates/AGENTS.md`. `CLAUDE.md` contains only `@AGENTS.md`.
    No other instruction files (`CHATGPT-*`, tool-specific copies).
 3. `AGENTS.md` holds stable rules only. Volatile status goes to `docs/status.md`.
-4. **Chat project instructions** use `templates/claude-project-instructions.md`
-   verbatim structure: identity, roles, start-up, language, private context. Scope,
-   architecture and principles are linked from the repository, not duplicated.
+4. **Chat project instructions** live in `docs/claude-project.md`
+   (`templates/claude-project.md`): roles, start-up, language and privacy. Scope,
+   architecture and principles are linked, not duplicated. The "Instructions" field of the
+   project holds only `templates/claude-project-instructions.md`: the repository, the order
+   to read that file from `main`, the safety rules and the private context.
 5. **Assistant memory** holds private or conversational facts only; technical decisions
    go to GitHub (ADR, Issue, docs).
 6. Agents ask before material decisions, never claim unexecuted validation, track every

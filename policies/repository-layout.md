@@ -27,6 +27,7 @@ Common to every repository (profile files added per language):
 │   └── workflows/{ci.yml,release.yml}
 ├── docs/
 │   ├── architecture.md
+│   ├── claude-project.md     # instructions of the Claude chat project
 │   ├── development.md
 │   ├── status.md
 │   └── decisions/NNNN-*.md
