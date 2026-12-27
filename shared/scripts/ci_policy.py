@@ -193,8 +193,8 @@ def main() -> None:
             os.environ["GITHUB_EVENT_NAME"],
             reusable=os.environ.get("CI_REUSABLE") == "true",
         )
-    except (KeyError, OSError, ValueError):
-        print("Cannot read the event; requiring full CI.")
+    except (KeyError, OSError, ValueError) as error:
+        print(f"Cannot read the event ({type(error).__name__}); requiring full CI.")
         flags = outputs(full=True, openspec=True)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as stream:
         stream.writelines(f"{key}={value}\n" for key, value in flags.items())
