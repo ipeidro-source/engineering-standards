@@ -8,6 +8,7 @@
 ## 2. Sources of truth
 GitHub is the single source of truth. Read selectively, only what the task needs:
 - `docs/status.md` — current state and next step (read first).
+- `docs/product-requirements.md` — purpose, users, scope and requirements.
 - `docs/architecture.md`, `docs/decisions/` — structure and approved decisions.
 - `docs/development.md` — environment, canonical validation commands, CI, release.
 - GitHub Issues — the only backlog, including technical debt.

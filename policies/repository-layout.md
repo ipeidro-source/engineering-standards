@@ -29,7 +29,9 @@ Common to every repository (profile files added per language):
 │   ├── architecture.md
 │   ├── claude-project.md     # instructions of the Claude chat project
 │   ├── development.md
+│   ├── product-requirements.md  # purpose, users, scope and requirements
 │   ├── status.md
+│   ├── usage.md              # how to use the product
 │   └── decisions/NNNN-*.md
 ├── scripts/
 │   ├── bootstrap.(sh|ps1)    # one-command environment setup
