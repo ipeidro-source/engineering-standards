@@ -16,6 +16,8 @@ documentation = [
 #   always    on every run
 #   openspec  when openspec/ changes, and on full validation
 #   full      on full validation only
+#   heavy     on full validation, except pushes to main: integration, packaging, extra platforms
+# The "changes" job declares the three outputs of the script: full, heavy and openspec.
 [jobs]
 workflows = "always"
 openspec = "openspec"
