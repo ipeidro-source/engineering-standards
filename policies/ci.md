@@ -17,6 +17,11 @@
    `templates/ci-policy.toml`), never in the script. `Workflow validation` runs
    `sha256sum --check --strict tools/ci-policy/SHA256SUMS` for the script and its tests.
    Any local edit fails CI; changes come only from a new version of the standard.
+   On a **push to `main`** the jobs declared `heavy` (integration, packaging, additional
+   platforms) are skipped: the pull request already ran them on the same content, because
+   its branch was up to date. The jobs that measure coverage are never `heavy`, because that
+   push sets the baseline. Where no ruleset enforces an up-to-date branch, the owner checks
+   it before merging (policies/private-repositories.md).
 4. **Mandatory jobs** (per active profile): format check, lint, type check, unit tests,
    integration tests where applicable, build/package, and `Workflow validation`
    (actionlint with a checksum-verified binary).
