@@ -14,6 +14,7 @@ Common to every repository (profile files added per language):
 ├── .gitattributes            # * text=auto eol=lf (plus binary rules)
 ├── .gitignore
 ├── .env.example              # only if the project reads configuration
+├── .claude/agents/pr-reviewer.md  # reviewer of Pull Requests (policies/agents.md)
 ├── .vscode/
 │   ├── extensions.json       # recommended extensions (team onboarding)
 │   ├── settings.json         # formatter/linter/test wiring, no personal settings

@@ -14,6 +14,10 @@ project templates. It contains documentation and templates only; no product code
 The owner decides, approves, squash-merges and tags versions. Agents work on a dedicated
 branch and worktree and open a PR. Review happens in a fresh context.
 
+"Automated review" of `templates/AGENTS.md` also applies here, with the reviewer in
+`shared/.claude/agents/pr-reviewer.md`. Only Pull Requests that change nothing but
+`adoption.md` skip it. The checks to run are the ones in section 6.
+
 ## 4. Language
 English for every artifact, except `templates/claude-project-instructions.md`, which is
 written in Spanish because it is pasted into the owner's chat projects.

@@ -5,8 +5,8 @@
      squash merge, tags and releases.
    - Claude (chat project): product-owner assistant, architect and reviewer.
    - Claude Code: implementation, tests and PR on its own branch and worktree.
-   - Review runs in a fresh context (e.g. `/code-review`), never in the implementer's
-     session.
+   - Review runs in a fresh context, never in the context that implemented the change
+     (rule 8).
 2. **`AGENTS.md`** is the single repository-level instruction file, tool-neutral, with
    the fixed structure of `templates/AGENTS.md`. `CLAUDE.md` contains only `@AGENTS.md`.
    No other instruction files (`CHATGPT-*`, tool-specific copies).
@@ -20,6 +20,22 @@
    go to GitHub (ADR, Issue, docs).
 6. Agents ask before material decisions, never claim unexecuted validation, track every
    out-of-scope finding in an Issue, and never run paid inference or consume quota
-   without explicit authorization.
+   without explicit authorization. Rule 8 is a standing authorization for its reviews only.
 7. Authorization to implement a task covers commits, pushes and PR updates on that
    branch only; never merge, tag, release, rewrite history or touch other branches.
+8. **Automated review**: every implementation is reviewed and corrected before the owner
+   receives the Pull Request. The procedure is "Automated review" in `templates/AGENTS.md`,
+   and the reviewer is `shared/.claude/agents/pr-reviewer.md`, copied verbatim:
+   - With a green CI, a reviewer with a fresh context answers `READY` or `CHANGES REQUIRED`:
+     a subagent in Claude Code, a separate thread in a chat project. It is read-only and
+     reads the rules from `main`, never from the Pull Request.
+   - The findings go directly to the implementer. The limit is three reviews; if blocking
+     findings remain, the owner decides. A change that the owner asks for after `READY`
+     starts a new cycle.
+   - Documentation-only Pull Requests are exempt, except changes to `AGENTS.md`, `CLAUDE.md`
+     or `docs/claude-project.md`.
+   - Do not set `isolation: worktree` in the reviewer: by default that worktree starts from
+     the default branch, not from the commit under review.
+   - Project-specific checks go in section 11 of `AGENTS.md`, not in the reviewer.
+   - The owner accepts the AI use in each repository by merging the Pull Request that adds
+     the rule. `READY` never replaces CI, manual checks or the owner's approval.

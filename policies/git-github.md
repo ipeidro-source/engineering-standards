@@ -5,7 +5,8 @@
    attachments, external documents or assistant memory.
 2. **Default branch** `main`. All work on topic branches `<type>/<short-description>`
    (`feat/`, `fix/`, `docs/`, `ci/`, `chore/`, `refactor/`, `test/`). One branch and
-   one worktree per line of work; never two agents in the same working tree.
+   one worktree per line of work; never two agents in the same working tree, except the
+   read-only reviewer while the implementer waits (policies/agents.md).
 3. **Merge**: squash only, performed manually by a human. No auto-merge, no merge
    queue, no bot merges (Dependabot included). Agents never merge, tag or publish.
 4. **PR title** follows Conventional Commits (`type(scope): summary`), because it
