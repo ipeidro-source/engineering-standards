@@ -72,7 +72,7 @@ class ClassificationTests(unittest.TestCase):
 
     def test_change_classes(self) -> None:
         change = "openspec/changes/example"
-        cases = [
+        cases: list[tuple[list[str], bool, bool]] = [
             (["README.md", "docs/status.md"], False, False),
             (["openspec/specs/example/spec.md"], False, True),
             (["openspec/config.yaml"], False, True),
