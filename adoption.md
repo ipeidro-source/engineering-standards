@@ -13,6 +13,8 @@ Baseline inventory: 2026-12-19, reviewed on 2026-12-27.
 | Exception: release | No release workflow until there is a distributable product. |
 | Exception: bootstrap | Keeps its own script, which also prepares Codex and the Docker images. |
 | Exception: OpenSpec requirements | Headings have no `REQ-NNNN` codes. The platform will assign them (its contract D03). |
+| Exception: terminal | `scripts/dev-env.sh` prepares each bash terminal instead of the PATH entry in `settings.json`. It checks the environment before each uv command and keeps the worktrees of several agents apart. Linux only, so it is not a candidate for the other repositories. |
+| Exception: debugging | No `launch.json`: it is a CLI whose commands need arguments and a database. |
 | Pending | None. |
 | Strengths to keep | Checksum-verified tools, `.python-version`, SHA-pinned Actions, MkDocs offline artifact, Git identity check. |
 
