@@ -15,7 +15,7 @@ GitHub is the single source of truth. Read selectively, only what the task needs
 Inspect actual code, configuration and tests. Report contradictions; do not silently redefine.
 
 ## 3. Roles and workflow
-- The owner makes material decisions (scope, domain, architecture, technology), approves, squash-merges, tags and releases.
+- The owner makes material decisions (scope, domain, architecture, technology), approves, squash-merges, tags and releases. Only if `docs/roadmap-agent.md` exists on `main`, a roadmap agent also merges, within the limits of that file.
 - Implementing agents work on a dedicated branch and Git worktree per line of work; never two agents in one tree, except the read-only reviewer while the implementer waits.
 - Review happens in a fresh context, never in the context that implemented the change: see "Automated review".
 - Ask before material decisions; make routine choices autonomously and state assumptions.
@@ -28,7 +28,7 @@ Before reporting a Pull Request as ready, the implementing agent gets it reviewe
 4. After a `READY` verdict, any new commit needs a review too, except a merge of `main` without conflicts. A change that the owner asks for starts a new cycle with its own limit. Any other change counts in the current one; if the limit is already reached, the owner decides.
 5. Record in the "Validation" section of the Pull Request the last commit reviewed, the verdict, the number of reviews and the open or rejected findings. If the review could not run, say so and do not report the Pull Request as ready.
 
-The owner authorizes the AI use of these reviews, and of nothing else. A `READY` verdict does not replace CI, the manual checks or the owner's approval and merge.
+The owner authorizes the AI use of these reviews, and of nothing else except what `docs/roadmap-agent.md` allows, if it exists on `main`. A `READY` verdict does not replace CI, the manual checks or the owner's approval and merge, except as that file says.
 
 ## 4. Language
 English for every repository artifact. Conversation with the owner may be in Spanish.
@@ -40,7 +40,7 @@ Typed (strict checker), classic and efficient, standard library first, no specul
 Run the canonical commands in `docs/development.md` locally before pushing. CI is a verification gate, not an edit-test loop. Report exactly which checks ran; never claim unexecuted validation.
 
 ## 7. Git, PRs and CI
-Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge, tag, release, force-push, rewrite history or touch other branches.
+Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge (except the roadmap agent, section 3), tag, release, force-push, rewrite history or touch other branches.
 
 ## 8. Technical debt and Issues
 Every finding is fixed and validated, or recorded in an Issue (impact, priority P0–P3, acceptance criteria, source link), or explicitly discarded with a reason. Search before creating. An Issue is not authorization to implement.

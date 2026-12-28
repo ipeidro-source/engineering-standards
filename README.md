@@ -14,7 +14,7 @@ it; deviations are explicit, justified exceptions.
 | `profiles/` | Toolchain rules per language (`python`, `cpp`, `node`). A repository applies only the profiles it uses. |
 | `shared/` | Files that repositories copy verbatim, at the same relative path. |
 | `shared-python/` | The same, only for repositories with the Python profile. |
-| `templates/` | Files that each repository copies and completes: `AGENTS.md`, `SECURITY.md`, CI policy settings, Issue forms and Claude project instructions. |
+| `templates/` | Files that each repository copies and completes: `AGENTS.md`, `SECURITY.md`, CI policy settings, Issue forms, Claude project instructions and the optional roadmap agent. |
 | `template/` | *(planned, v1.7)* Copier template generating the repository skeleton. |
 | `adoption.md` | Applied version, exceptions and pending deviations per repository. |
 | `docs/decisions/` | Decisions taken for each version of the standard. |

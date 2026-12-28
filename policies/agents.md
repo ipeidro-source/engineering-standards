@@ -2,7 +2,7 @@
 
 1. **Roles** (identical in every repository):
    - Owner: material decisions (scope, domain, architecture, technology), approval,
-     squash merge, tags and releases.
+     squash merge (delegable only with rule 9), tags and releases.
    - Claude (chat project): product-owner assistant, architect and reviewer.
    - Claude Code: implementation, tests and PR on its own branch and worktree.
    - Review runs in a fresh context, never in the context that implemented the change
@@ -20,9 +20,11 @@
    go to GitHub (ADR, Issue, docs).
 6. Agents ask before material decisions, never claim unexecuted validation, track every
    out-of-scope finding in an Issue, and never run paid inference or consume quota
-   without explicit authorization. Rule 8 is a standing authorization for its reviews only.
+   without explicit authorization. Rule 8 is a standing authorization for its reviews only,
+   and rule 9 for the Issues of an approved roadmap.
 7. Authorization to implement a task covers commits, pushes and PR updates on that
-   branch only; never merge, tag, release, rewrite history or touch other branches.
+   branch only; never merge (except rule 9), tag, release, rewrite history or touch other
+   branches.
 8. **Automated review**: every implementation is reviewed and corrected before the owner
    receives the Pull Request. The procedure is "Automated review" in `templates/AGENTS.md`,
    and the reviewer is `shared/.claude/agents/pr-reviewer.md`, copied verbatim:
@@ -39,3 +41,10 @@
    - Project-specific checks go in section 11 of `AGENTS.md`, not in the reviewer.
    - The owner accepts the AI use in each repository by merging the Pull Request that adds
      the rule. `READY` never replaces CI, manual checks or the owner's approval.
+9. **Roadmap agent** (optional): an agent agrees a roadmap with the owner, has its Issues
+   implemented in order and merges their Pull Requests. The procedure, the merge conditions
+   and what stays reserved to the owner are in `templates/roadmap-agent.md`:
+   - A repository activates it with `docs/roadmap-agent.md`, copied from that template and
+     merged by the owner. Without that file on `main`, only a human merges.
+   - Only the roadmap agent merges, never the implementer or the reviewer.
+   - Tags, releases and repository settings are never delegated.
