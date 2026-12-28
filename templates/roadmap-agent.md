@@ -37,10 +37,14 @@ changes priorities. It is private and separate from the main chat of the project
 
 - **Chat project**: each agent has its own conversation.
 - **Claude Code**, also in a local clone: the session of the roadmap agent is the roadmap
-  conversation. It starts the implementer in its own worktree and, when that one hands over, the
-  `pr-reviewer` subagent. What each subagent returns is its notice of the handoff. There are
-  notices and progress only while the session is open; a new session continues from the roadmap
-  Issue and the Pull Requests.
+  conversation. It starts the implementer in its own worktree. When that one hands over and waits,
+  it starts the `pr-reviewer` subagent with the path of that same worktree, never the directory of
+  the roadmap session. The reviewer confirms that the `HEAD` there is the commit to review before
+  any check. What each subagent returns is its notice of the handoff, and the roadmap agent passes
+  the findings to the implementer.
+- **A new session** of Claude Code: there are notices and progress only while the session is open.
+  The new one reads the state from the roadmap Issue and the Pull Requests, shows the owner the
+  roadmap and the approved SHAs that it found, and merges nothing until the owner confirms them.
 - If the owner works on an Issue of the roadmap by hand, the agent marks it "In progress" and does
   not start an implementer for it. Before each push to a branch that the owner also uses, fetch it
   and keep the owner's commits. They need a review like any other.
@@ -107,7 +111,7 @@ Milestone: vX.Y.Z
    - `change:approved`, and confirmed in the roadmap: check the Change as section 8 of `AGENTS.md`
      says, merge its Pull Request if it is not in `main` yet, and start the implementation. Ask the
      owner only if a check fails and the solution changes the content of the Change.
-   - `change:needed` or `change:proposed`: have the Change written if it is missing, and wait for the
+   - `change:needed`, `change:proposed`, or `change:approved` without that confirmation: have the Change written if it is missing, and wait for the
      owner's approval. The owner merges its Pull Request, or asks the roadmap agent to do it.
      Meanwhile, the Issue is "Blocked", and step 4 says if another one can go first.
 3. The implementer opens the Pull Request and runs the automated review, also if it only changes

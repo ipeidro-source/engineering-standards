@@ -27,7 +27,7 @@ Mandatory in every repository.
    |---|---|
    | `change:needed` | Discovered: it needs a Change that is not written yet. |
    | `change:proposed` | The Change is written and waits for the owner's approval. |
-   | `change:approved` | The owner approved the Change. The implementation can start without asking again. |
+   | `change:approved` | The owner approved the Change. When the owner starts the Issue or accepts it in a roadmap, no other approval is needed. |
    | `change:not-needed` | Rule 4 does not require a Change. |
 
    An Issue without any of them is not classified yet.

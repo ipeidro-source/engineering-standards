@@ -98,7 +98,10 @@ text records the starting point, to be corrected with what the pilot shows.
    and usefulness of the reports.
 3. Correct the template with the result, move the proposals that worked to "Decided" and remove
    the others.
-4. Assign the version, record the state in `adoption.md` and update the README.
+4. Change the text "for human review" of `shared/openspec/config.yaml`, with its hash in
+   `shared/tools/openspec/platform-contract.json`. It is not true for the merges of the agent. It
+   waits because every repository has to copy both files.
+5. Assign the version, record the state in `adoption.md` and update the README.
 
 ## Consequences
 
