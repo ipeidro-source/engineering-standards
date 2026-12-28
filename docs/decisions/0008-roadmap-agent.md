@@ -1,7 +1,7 @@
 # 0008 — Roadmap agent and state of the Changes
 
-Status: **draft, in evaluation since 2026-12-28**. It is accepted only if the owner merges it
-after the pilot. Until then the rule in force does not change: only a human merges.
+Status: proposed on 2026-12-28 for v1.7; accepted when the owner merges it. Until then the rule in
+force does not change: only a human merges.
 
 ## Context
 
@@ -10,8 +10,7 @@ The owner wants to agree a roadmap once and let an agent carry it out, with regu
 This moves the owner's control from each Pull Request to the roadmap, the specifications and the
 release.
 
-The pilot runs only in youtube-smart-downloader, with an exception for that repository only. This
-text records the starting point, to be corrected with what the pilot shows.
+The pilot runs only in youtube-smart-downloader, with an exception for that repository only.
 
 ## Decided by the owner
 
@@ -24,10 +23,11 @@ text records the starting point, to be corrected with what the pilot shows.
   progress and the quota. A daily report only if the development lasts more than one day.
 - The owner approves each OpenSpec Change before its implementation, and merges its Pull Request
   or asks the roadmap agent to do it.
-- The Issues show if they are only discovered or already have a proposed Change. A Change can be
+- Three states for the Change of an Issue: needed, proposed and approved. A Change can be
   prepared and approved at any time without implementing it. When its Issue enters a roadmap, the
   Change is merged and the development starts without another approval, except if the Change has
   a validation problem.
+- The approved Changes are checked for overlaps between them.
 - No daily limit of Issues. If one needs a manual check, another independent one can go first.
   If there is none, the work stops until the owner validates.
 - The release is always manual.
@@ -35,15 +35,14 @@ text records the starting point, to be corrected with what the pilot shows.
   and change priorities. The handoffs are not logged in GitHub, where they would be public.
 - The titles of the conversations start with the role.
 
-## Proposed, to validate in the pilot
+## Proposed, to validate with the use
 
 - The sections of the roadmap Issue. It is not a file because each change of state would need a
   Pull Request.
 - Only Issues in the milestone, and the owner's approval for what enters in mid-version.
 - One Issue at a time.
 - The exact format of the titles, and `SPEC` as a separate role.
-- The four `change:` labels. "Proposed" and "approved" are separate because only the second one
-  allows to start without asking.
+- The names of the `change:` labels, and a fourth one for the Issues that do not need a Change.
 - The Change in its own draft Pull Request, the approval of one commit, its confirmation when the
   owner accepts the roadmap, and the checks before the merge.
 - The use from Claude Code in a local clone, not tested yet.
@@ -90,18 +89,11 @@ text records the starting point, to be corrected with what the pilot shows.
   hand and cannot change priorities.
 - Telegram: possible later, if the channel is what fails. It would not be used to orchestrate.
 
-## Before merging this
+## Review after the first versions
 
-1. The pilot has completed at least one version, from the roadmap to the release.
-2. Review with the owner: blocking failures found after a merge, reverts, how often the agent had
-   to ask, Issues that reached three reviews, use of quota, handoffs that were not notified
-   and usefulness of the reports.
-3. Correct the template with the result, move the proposals that worked to "Decided" and remove
-   the others.
-4. Change the text "for human review" of `shared/openspec/config.yaml`, with its hash in
-   `shared/tools/openspec/platform-contract.json`. It is not true for the merges of the agent. It
-   waits because every repository has to copy both files.
-5. Assign the version, record the state in `adoption.md` and update the README.
+With the owner, in the first repositories that use it: blocking failures found after a merge,
+reverts, how often the agent had to ask, Issues that reached three reviews, use of quota, handoffs
+that were not notified and usefulness of the reports. The standard is corrected with the result.
 
 ## Consequences
 
@@ -110,4 +102,6 @@ text records the starting point, to be corrected with what the pilot shows.
   that do not exist in the repository.
 - A Change approved long before its implementation can be out of date. The checks find a changed
   requirement, not a decision that no longer makes sense.
-- The number of this decision and the version depend on what is merged before.
+- `shared/openspec/config.yaml` no longer says that the consolidation is for human review, because
+  the agent can merge it. Its hash in `platform-contract.json` changes too.
+- The steps to adopt it are in `adoption.md`. The Copier template moves to v1.8.

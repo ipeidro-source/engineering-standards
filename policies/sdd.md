@@ -42,7 +42,11 @@ Mandatory in every repository.
      `git diff <approved SHA> HEAD -- openspec/changes/<id>` is empty and that `main` has not
      changed, since the approval, any requirement that the Change modifies, removes or renames.
      `MODIFIED` replaces the whole requirement, so an old one would undo what came later.
+   - **Overlap**: two Changes overlap if their deltas have the same requirement of the same
+     capability, new or existing. Compare all the approved Changes that are not consolidated yet,
+     in `main` or in a draft Pull Request, when a roadmap is agreed and again when each Issue
+     starts. If two overlap, the second one waits until the first is consolidated in
+     `openspec/specs/`, and then passes the checks above.
    - If a check fails and the solution changes the content, the Issue goes back to
      `change:proposed` and the owner approves again.
-   - Prepare only what is going to be implemented soon: Changes get old, and two of them can
-     modify the same requirement.
+   - Prepare only what is going to be implemented soon: Changes get old and overlap.

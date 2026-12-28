@@ -2,7 +2,7 @@
 
 1. **Roles** (identical in every repository):
    - Owner: material decisions (scope, domain, architecture, technology), approval,
-     squash merge (delegable only with rule 9), tags and releases.
+     squash merge (delegable only with rule 9) and releases.
    - Claude (chat project): product-owner assistant, architect and reviewer.
    - Claude Code: implementation, tests and PR on its own branch and worktree.
    - Review runs in a fresh context, never in the context that implemented the change
@@ -24,7 +24,7 @@
    and rule 9 for the agents that specify, implement and review the Issues of an
    approved roadmap.
 7. Authorization to implement a task covers commits, pushes and PR updates on that
-   branch only; never merge (except rule 9), tag, release, rewrite history or touch other
+   branch only; never merge (except rule 9), tag, start a release, rewrite history or touch other
    branches.
 8. **Automated review**: every implementation is reviewed and corrected before the owner
    receives the Pull Request. The procedure is "Automated review" in `templates/AGENTS.md`,

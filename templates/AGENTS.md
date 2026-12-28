@@ -15,7 +15,7 @@ GitHub is the single source of truth. Read selectively, only what the task needs
 Inspect actual code, configuration and tests. Report contradictions; do not silently redefine.
 
 ## 3. Roles and workflow
-- The owner makes material decisions (scope, domain, architecture, technology), approves, squash-merges, tags and releases. Only if `docs/roadmap-agent.md` exists on `main`, a roadmap agent also merges, within the limits of that file.
+- The owner makes material decisions (scope, domain, architecture, technology), approves, squash-merges and starts the releases. Only if `docs/roadmap-agent.md` exists on `main`, a roadmap agent also merges, within the limits of that file.
 - Implementing agents work on a dedicated branch and Git worktree per line of work; never two agents in one tree, except the read-only reviewer while the implementer waits.
 - Review happens in a fresh context, never in the context that implemented the change: see "Automated review".
 - Ask before material decisions; make routine choices autonomously and state assumptions.
@@ -40,15 +40,15 @@ Typed (strict checker), classic and efficient, standard library first, no specul
 Run the canonical commands in `docs/development.md` locally before pushing. CI is a verification gate, not an edit-test loop. Report exactly which checks ran; never claim unexecuted validation.
 
 ## 7. Git, PRs and CI
-Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge (except the roadmap agent, section 3), tag, release, force-push, rewrite history or touch other branches.
+Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge (except the roadmap agent, section 3), tag, start the release workflow, force-push, rewrite history or touch other branches.
 
 ## 8. Technical debt and Issues
 Every finding is fixed and validated, or recorded in an Issue (impact, priority P0–P3, acceptance criteria, source link), or explicitly discarded with a reason. Search before creating. An Issue is not authorization to implement.
 
-One label says if the Issue needs an OpenSpec Change: `change:needed`, `change:proposed` (written, waits for the owner), `change:approved` or `change:not-needed`. When the owner asks for it, prepare a Change in advance in its own draft Pull Request, linked from the Issue, without implementing it. The owner approves its content at one commit; record the SHA in the Pull Request. The label alone does not prove the approval. Merge conditions when the implementation starts: branch updated with `main`, green CI, `openspec/changes/<id>/` identical to the approved commit, and no change in `main` since then to the requirements that it modifies, removes or renames. If its content has to change, it goes back to `change:proposed`.
+One label says if the Issue needs an OpenSpec Change: `change:needed`, `change:proposed` (written, waits for the owner), `change:approved` or `change:not-needed`. When the owner asks for it, prepare a Change in advance in its own draft Pull Request, linked from the Issue, without implementing it. The owner approves its content at one commit; record the SHA in the Pull Request. The label alone does not prove the approval. Merge conditions when the implementation starts: branch updated with `main`, green CI, `openspec/changes/<id>/` identical to the approved commit, and no change in `main` since then to the requirements that it modifies, removes or renames, and no overlap with another approved Change that is not consolidated yet (both touch the same requirement). If its content has to change, it goes back to `change:proposed`.
 
 ## 9. Dependencies and releases
-New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Releases only from owner-created tags; published artifacts are the ones CI tested.
+New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Only the owner starts a release, by hand, with the release workflow on `main`; it creates the tag after a green CI. Published artifacts are the ones CI tested.
 
 ## 10. Security and privacy
 Apply this policy to private and public repositories alike. Publish only the minimum technical information needed for reproducibility, maintenance and review.

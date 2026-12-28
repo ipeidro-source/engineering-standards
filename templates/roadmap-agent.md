@@ -7,7 +7,7 @@ Without it on `main`, no agent merges. [AGENTS.md](../AGENTS.md) applies to ever
 ## Roles
 
 - **Owner**: agrees the roadmap, approves the OpenSpec Changes, answers questions, tests on
-  real devices and publishes releases.
+  real devices and starts the releases.
 - **Roadmap agent**: keeps the roadmap, starts the agents of each Issue, checks the merge
   conditions, merges, reports and answers the owner. It stays active until the roadmap ends. It
   does not write Changes, implement or review.
@@ -72,7 +72,11 @@ The title does not include the state, which would soon be out of date.
 3. The proposal lists the Changes already approved, with their Pull Request and approved SHA. When
    the owner accepts the roadmap, that confirms those approvals and authorizes the agent to merge
    those Changes and start the development, without asking again.
-4. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
+4. The agent compares the approved Changes with each other. If two of them touch the same
+   requirement, the proposal says so and gives their order. The second one starts only when the
+   first is consolidated in `openspec/specs/`, and it is approved again if its content has to
+   change.
+5. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
    its conversation, so that only collaborators can comment.
 
 ## Roadmap Issue and milestone
@@ -160,7 +164,7 @@ Tags, releases, repository settings and rulesets are never delegated.
 ## Stops
 
 - **End of the roadmap**: when its Issues are closed, tell the owner what to test. The owner tests
-  on a real device and publishes the release, always by hand. The next version needs a new agreed
+  on a real device and starts the release workflow, always by hand. The next version needs a new agreed
   roadmap.
 - **Pause**: when the owner says so, do not start or merge anything. Leave the open work in its
   branch and record the state in the roadmap Issue.
