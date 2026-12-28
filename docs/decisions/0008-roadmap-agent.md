@@ -102,6 +102,6 @@ that were not notified and usefulness of the reports. The standard is corrected 
   that do not exist in the repository.
 - A Change approved long before its implementation can be out of date. The checks find a changed
   requirement, not a decision that no longer makes sense.
-- `shared/openspec/config.yaml` no longer says that the consolidation is for human review, because
-  the agent can merge it. Its hash in `platform-contract.json` changes too.
+- `shared/openspec/config.yaml` and the proposal template no longer ask for a human review, because
+  the agent can merge. Their hashes in `platform-contract.json` change too.
 - The steps to adopt it are in `adoption.md`. The Copier template moves to v1.8.

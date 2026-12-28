@@ -42,8 +42,8 @@ Not started in any repository. In each one, in this order:
 1. **Owner or agent**: create the labels `change:needed`, `change:proposed`, `change:approved` and
    `change:not-needed`.
 2. **Pull Request of the standard**, merged by the owner:
-   - Copy from the tag: `.github/ISSUE_TEMPLATE/`, `openspec/config.yaml` and
-     `tools/openspec/platform-contract.json` of `shared/`.
+   - Copy from the tag: `.github/ISSUE_TEMPLATE/`, `openspec/config.yaml`,
+     `openspec/schemas/` and `tools/openspec/platform-contract.json` of `shared/`.
    - Update sections 3, 7, 8 and 9 of `AGENTS.md` and the roles and automated review of
      `docs/claude-project.md` from the templates, and the applied version.
    - Optional: add `docs/roadmap-agent.md` from its template. Merging it delegates the merges in

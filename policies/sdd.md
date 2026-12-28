@@ -45,8 +45,10 @@ Mandatory in every repository.
    - **Overlap**: two Changes overlap if their deltas have the same requirement of the same
      capability, new or existing. Compare all the approved Changes that are not consolidated yet,
      in `main` or in a draft Pull Request, when a roadmap is agreed and again when each Issue
-     starts. If two overlap, the second one waits until the first is consolidated in
-     `openspec/specs/`, and then passes the checks above.
-   - If a check fails and the solution changes the content, the Issue goes back to
-     `change:proposed` and the owner approves again.
+     starts. If two overlap, the owner sets their order. The first one is not affected. The second
+     one waits until the first is consolidated in `openspec/specs/`.
+   - If `main` changed one of those requirements, or a failed check requires to change the
+     content, the Issue goes back to `change:proposed`. The owner approves it again at a new
+     commit, even if the content stays the same. This always happens to the second of two that
+     overlap.
    - Prepare only what is going to be implemented soon: Changes get old and overlap.

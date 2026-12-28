@@ -74,8 +74,7 @@ The title does not include the state, which would soon be out of date.
    those Changes and start the development, without asking again.
 4. The agent compares the approved Changes with each other. If two of them touch the same
    requirement, the proposal says so and gives their order. The second one starts only when the
-   first is consolidated in `openspec/specs/`, and it is approved again if its content has to
-   change.
+   first is consolidated in `openspec/specs/` and the owner has approved it again.
 5. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
    its conversation, so that only collaborators can comment.
 
@@ -114,7 +113,7 @@ Milestone: vX.Y.Z
    - `change:not-needed`: start the implementation.
    - `change:approved`, and confirmed in the roadmap: check the Change as section 8 of `AGENTS.md`
      says, merge its Pull Request if it is not in `main` yet, and start the implementation. Ask the
-     owner only if a check fails and the solution changes the content of the Change.
+     owner only if section 8 requires a new approval.
    - `change:needed`, `change:proposed`, or `change:approved` without that confirmation: have the Change written if it is missing, and wait for the
      owner's approval. The owner merges its Pull Request, or asks the roadmap agent to do it.
      Meanwhile, the Issue is "Blocked", and step 4 says if another one can go first.
@@ -163,7 +162,8 @@ Tags, releases, repository settings and rulesets are never delegated.
 
 ## Stops
 
-- **End of the roadmap**: when its Issues are closed, tell the owner what to test. The owner tests
+- **End of the roadmap**: its last Issue is the version change, with the label `change:not-needed`,
+  because the release workflow needs it in `main`. When all the Issues are closed, tell the owner what to test. The owner tests
   on a real device and starts the release workflow, always by hand. The next version needs a new agreed
   roadmap.
 - **Pause**: when the owner says so, do not start or merge anything. Leave the open work in its
