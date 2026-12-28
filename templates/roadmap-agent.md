@@ -19,8 +19,8 @@ Without it on `main`, no agent merges. [AGENTS.md](../AGENTS.md) applies to ever
 The conversation of the roadmap agent is the channel where the owner follows the work, asks and
 changes priorities. It is private and separate from the main chat of the project.
 
-- The other agents tell the roadmap agent about every handoff. It publishes one
-  line there: who hands what to whom, the round and the result. For example:
+- The other agents tell the roadmap agent about every handoff. It publishes one line there: who
+  hands what to whom, the round and the result. For example:
   `DEV -> REVIEW, #NN, PR #PR, round 1/3` or `REVIEW -> DEV, #NN, PR #PR,
   round 1/3, 2 blocking findings`.
 - The roadmap agent takes the place of the main chat in `docs/claude-project.md`: the implementer
@@ -32,6 +32,20 @@ changes priorities. It is private and separate from the main chat of the project
   answer from memory or only from the notices of the other agents.
 - Nothing said between agents is published in GitHub. The Pull Request only keeps the review
   record that `AGENTS.md` requires.
+
+### In a project or in Claude Code
+
+- **Chat project**: each agent has its own conversation.
+- **Claude Code**, also in a local clone: the session of the roadmap agent is the roadmap
+  conversation. It starts the implementer in its own worktree and, when that one hands over, the
+  `pr-reviewer` subagent. What each subagent returns is its notice of the handoff. There are
+  notices and progress only while the session is open; a new session continues from the roadmap
+  Issue and the Pull Requests.
+- If the owner works on an Issue of the roadmap by hand, the agent marks it "In progress" and does
+  not start an implementer for it. Before each push to a branch that the owner also uses, fetch it
+  and keep the owner's commits. They need a review like any other.
+
+### Titles
 
 Each conversation has a title with its role, the version or Issue, and the goal:
 
@@ -48,8 +62,13 @@ The title does not include the state, which would soon be out of date.
 
 1. The roadmap agent proposes which open Issues enter the next version, new or existing,
    features or technical debt, and in what order. The owner decides.
-2. Each selected Issue has acceptance criteria and no open questions.
-3. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
+2. Each selected Issue has acceptance criteria, no open questions and its `change:` label
+   (section 8 of `AGENTS.md`). The ones with `change:approved` or `change:not-needed` can start at
+   once. The others can enter too, but they wait for the owner's approval of their Change.
+3. The proposal lists the Changes already approved, with their Pull Request and approved SHA. When
+   the owner accepts the roadmap, that confirms those approvals and authorizes the agent to merge
+   those Changes and start the development, without asking again.
+4. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
    its conversation, so that only collaborators can comment.
 
 ## Roadmap Issue and milestone
@@ -83,12 +102,18 @@ Milestone: vX.Y.Z
 
 1. Take the first Issue of "Next". Work on one Issue at a time, without a daily limit: the release
    sets the pace.
-2. If it changes observable behavior, the owner approves its OpenSpec Change before the
-   implementation starts. The owner merges the Pull Request of the Change, or asks the roadmap
-   agent to do it.
+2. Depending on its label:
+   - `change:not-needed`: start the implementation.
+   - `change:approved`, and confirmed in the roadmap: check the Change as section 8 of `AGENTS.md`
+     says, merge its Pull Request if it is not in `main` yet, and start the implementation. Ask the
+     owner only if a check fails and the solution changes the content of the Change.
+   - `change:needed` or `change:proposed`: have the Change written if it is missing, and wait for the
+     owner's approval. The owner merges its Pull Request, or asks the roadmap agent to do it.
+     Meanwhile, the Issue is "Blocked", and step 4 says if another one can go first.
 3. The implementer opens the Pull Request and runs the automated review, also if it only changes
    documentation: three reviews at most. A review that is only needed because `main` was merged
-   without conflicts does not count, and does not cancel a manual check already done.
+   without conflicts does not count. A manual check already done stays valid, unless
+   the merged `main` changed what was tested.
 4. If a blocking finding remains after the third review, a material decision is missing or the
    owner has to approve or check something, move the Issue to "Blocked", ask the owner and do not
    merge. Continue with another Issue of the roadmap only if it does not depend on the blocked
@@ -108,15 +133,14 @@ All of them, checked by the roadmap agent itself in GitHub, not taken from the i
 - It does not touch anything reserved to the owner.
 
 A Pull Request that only contains an OpenSpec Change is different. The agent merges it only if the
-owner has approved that Change and asks for the merge, with the branch up to date and `CI result`
-green. The owner's approval replaces the review and is valid only for the commit that the owner
-approved: the agent records its SHA. After any later commit it asks again, except for a merge of
-`main` without conflicts that leaves the Change identical.
+owner has approved that Change and authorized the merge, one by one or by accepting the roadmap that
+lists it, and all the checks of section 8 of `AGENTS.md` pass. The owner's approval replaces the
+review.
 
-Merge with squash and give GitHub the SHA of the head commit that it checked, so that it rejects the merge if the branch
-has changed. Before that, leave a comment that says that the roadmap agent merges it, with the
-SHA and the verdict, or the owner's approval of the Change: the merge uses the owner's account and the history does not show the
-difference.
+Merge with squash and give GitHub the SHA of the head commit that it checked, so that it rejects
+the merge if the branch has changed. Before that, leave a comment that says that the roadmap agent
+merges it, with the SHA and the verdict, or the owner's approval of the Change: the merge uses the
+owner's account and the history does not show the difference.
 
 ## Reserved to the owner
 

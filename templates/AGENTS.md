@@ -45,6 +45,8 @@ Conventional Commits PR titles (they become the squash commit). One cohesive com
 ## 8. Technical debt and Issues
 Every finding is fixed and validated, or recorded in an Issue (impact, priority P0–P3, acceptance criteria, source link), or explicitly discarded with a reason. Search before creating. An Issue is not authorization to implement.
 
+One label says if the Issue needs an OpenSpec Change: `change:needed`, `change:proposed` (written, waits for the owner), `change:approved` or `change:not-needed`. When the owner asks for it, prepare a Change in advance in its own draft Pull Request, linked from the Issue, without implementing it. The owner approves its content at one commit; record the SHA in the Pull Request. The label alone does not prove the approval. Merge conditions when the implementation starts: branch updated with `main`, green CI, `openspec/changes/<id>/` identical to the approved commit, and no change in `main` since then to the requirements that it modifies, removes or renames. If its content has to change, it goes back to `change:proposed`.
+
 ## 9. Dependencies and releases
 New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Releases only from owner-created tags; published artifacts are the ones CI tested.
 

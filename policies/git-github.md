@@ -20,6 +20,7 @@
    squash commit message = PR title and description.
 7. **Labels** (identical set): `type:bug`, `type:feature`, `type:tech-debt`,
    `type:docs`, `type:ci`, `type:dependencies`, `type:security`, `priority:P0`..`P3`,
-   `status:blocked`, `coverage:accepted-drop` (owner only). Dependabot PRs use `type:dependencies`.
+   `status:blocked`, `change:needed`, `change:proposed`, `change:approved`,
+   `change:not-needed` (policies/sdd.md, rule 8), `coverage:accepted-drop` (owner only). Dependabot PRs use `type:dependencies`.
 8. **Issues** are the only backlog. Issue templates: bug, feature, tech debt.
 9. **History** is never rewritten on shared branches; no force-push to `main`.

@@ -1,4 +1,4 @@
-# 0008 — Roadmap agent
+# 0008 — Roadmap agent and state of the Changes
 
 Status: **draft, in evaluation since 2026-12-28**. It is accepted only if the owner merges it
 after the pilot. Until then the rule in force does not change: only a human merges.
@@ -24,6 +24,10 @@ text records the starting point, to be corrected with what the pilot shows.
   progress and the quota. A daily report only if the development lasts more than one day.
 - The owner approves each OpenSpec Change before its implementation, and merges its Pull Request
   or asks the roadmap agent to do it.
+- The Issues show if they are only discovered or already have a proposed Change. A Change can be
+  prepared and approved at any time without implementing it. When its Issue enters a roadmap, the
+  Change is merged and the development starts without another approval, except if the Change has
+  a validation problem.
 - No daily limit of Issues. If one needs a manual check, another independent one can go first.
   If there is none, the work stops until the owner validates.
 - The release is always manual.
@@ -38,6 +42,11 @@ text records the starting point, to be corrected with what the pilot shows.
 - Only Issues in the milestone, and the owner's approval for what enters in mid-version.
 - One Issue at a time.
 - The exact format of the titles, and `SPEC` as a separate role.
+- The four `change:` labels. "Proposed" and "approved" are separate because only the second one
+  allows to start without asking.
+- The Change in its own draft Pull Request, the approval of one commit, its confirmation when the
+  owner accepts the roadmap, and the checks before the merge.
+- The use from Claude Code in a local clone, not tested yet.
 - The merge conditions, stricter than the automated review: `READY` on the exact head commit, also
   for documentation.
 - What stays reserved to the owner. It includes the files that define the checks: an agent that
@@ -51,6 +60,8 @@ text records the starting point, to be corrected with what the pilot shows.
 - An optional mode, not a requirement: a repository activates it by adding
   `docs/roadmap-agent.md`, from `templates/roadmap-agent.md`, in a Pull Request that the owner
   merges. Deleting the file ends the delegation.
+- The state of the Changes (rules 8 and 9 of `policies/sdd.md`) is for every repository, with or
+  without a roadmap agent. Without it, the owner merges the Changes.
 - `policies/agents.md` (rule 9), `policies/git-github.md`, `policies/private-repositories.md`,
   `templates/AGENTS.md` and `templates/claude-project.md` admit that single exception to the
   human merge.
@@ -91,5 +102,9 @@ text records the starting point, to be corrected with what the pilot shows.
 
 ## Consequences
 
-- SemVer: MINOR. It is optional and does not make any repository non-compliant.
+- SemVer: MINOR. The roadmap agent is optional. Repositories add the labels and the new Issue forms
+  progressively, and classify the open Issues when they do. GitHub ignores the labels of a form
+  that do not exist in the repository.
+- A Change approved long before its implementation can be out of date. The checks find a changed
+  requirement, not a decision that no longer makes sense.
 - The number of this decision and the version depend on what is merged before.

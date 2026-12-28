@@ -21,3 +21,28 @@ Mandatory in every repository.
    DONE or merge.
 7. Existing repositories without specs (brownfield) adopt it with a baseline Change that
    documents current behaviour, without functional changes.
+8. **State of the Change in each Issue**, with exactly one label:
+
+   | Label | Meaning |
+   |---|---|
+   | `change:needed` | Discovered: it needs a Change that is not written yet. |
+   | `change:proposed` | The Change is written and waits for the owner's approval. |
+   | `change:approved` | The owner approved the Change. The implementation can start without asking again. |
+   | `change:not-needed` | Rule 4 does not require a Change. |
+
+   An Issue without any of them is not classified yet.
+9. **Preparation in advance**: when the owner asks for it, a Change can be written, validated
+   and approved at any time, without implementing it:
+   - It lives in its own draft Pull Request, linked from the Issue and with nothing else in it.
+     It is not pasted in the Issue, so CI validates it and the approval refers to a commit.
+   - The approval is for the content of `openspec/changes/<id>/` at one commit. Its SHA is
+     recorded in the Pull Request. The label informs, but it does not prove the approval.
+   - It is merged when the implementation starts, not before.
+   - Before that merge: update the branch with `main`, require a green CI, and check that
+     `git diff <approved SHA> HEAD -- openspec/changes/<id>` is empty and that `main` has not
+     changed, since the approval, any requirement that the Change modifies, removes or renames.
+     `MODIFIED` replaces the whole requirement, so an old one would undo what came later.
+   - If a check fails and the solution changes the content, the Issue goes back to
+     `change:proposed` and the owner approves again.
+   - Prepare only what is going to be implemented soon: Changes get old, and two of them can
+     modify the same requirement.
