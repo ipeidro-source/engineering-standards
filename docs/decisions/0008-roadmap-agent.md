@@ -10,8 +10,8 @@ The owner wants to agree a roadmap once and let an agent carry it out, with regu
 This moves the owner's control from each Pull Request to the roadmap, the specifications and the
 release.
 
-The pilot runs only in youtube-smart-downloader, with its own exception and its own
-documentation. This text records the starting point, to be corrected with what the pilot shows.
+The pilot runs only in youtube-smart-downloader, with an exception for that
+repository only. This text records the starting point, to be corrected with what the pilot shows.
 
 ## Decided by the owner
 
@@ -35,14 +35,16 @@ documentation. This text records the starting point, to be corrected with what t
 - The stops after the first three merges and before each release.
 - Notices every three hours during the day, only with changes, and a report every evening.
 - In public repositories, only Issues chosen by the owner, and approvals only in the conversation.
+- Everything else in the template that is not in the previous list, such as the pause, the reverts
+  and the locked roadmap Issue.
 
 ## Proposal for the standard
 
 - An optional mode, not a requirement: a repository activates it by adding
   `docs/roadmap-agent.md`, from `templates/roadmap-agent.md`, in a Pull Request that the owner
   merges. Deleting the file ends the delegation.
-- `policies/agents.md` (rule 9), `policies/git-github.md`, `policies/private-repositories.md` and
-  `templates/AGENTS.md` admit that single exception to the human merge.
+- `policies/agents.md` (rule 9), `policies/git-github.md`, `policies/private-repositories.md`,
+  `templates/AGENTS.md` and `templates/claude-project.md` admit that single exception to the human merge.
 
 ## Known limits
 

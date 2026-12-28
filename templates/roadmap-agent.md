@@ -63,7 +63,8 @@ Milestone: vX.Y.Z
 
 All of them, checked by the roadmap agent itself in GitHub, not taken from the implementer:
 
-- The Pull Request implements an Issue of the approved roadmap and nothing else.
+- The Pull Request implements an Issue of the approved roadmap and nothing else, or
+  is only the revert of a merge by this agent ("Stops").
 - The branch contains the latest `main` and `CI result` is green on its head commit.
 - The last review is `READY` for that same commit. The exceptions of `AGENTS.md` for
   documentation and for merges of `main` do not apply here.
@@ -93,8 +94,12 @@ Tags, releases, repository settings and rulesets are never delegated.
 - **Pause**: when the owner says so, do not start or merge anything. Leave the open work in its
   branch and record the state in the roadmap Issue.
 - **Going back**: a merge that causes a problem is undone with a revert Pull Request, never by
-  rewriting history. It goes before any other work and follows the same merge conditions.
-- **AI quota**: when the limit is reached, stop, and resume from the roadmap Issue.
+  rewriting history. It goes before any other work. The agent can merge the revert of its own
+  merges without a new Issue in the roadmap, with all the other merge conditions, and tells the
+  owner at once. The reverted Issue goes back to "Blocked".
+- **AI use**: this file authorizes only the agents that implement and review the Issues of the
+  roadmap. It never covers paid inference or product features that consume quota. When the usage
+  limit is reached, stop, and resume from the roadmap Issue.
 
 ## Reports
 

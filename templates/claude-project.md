@@ -9,7 +9,8 @@ implement changes follow [AGENTS.md](../AGENTS.md).
 - Claude, in the chat project: product-owner assistant, architect and reviewer.
 - Claude Code, or a thread of the chat project when the owner asks for it: implementation,
   tests and Pull Requests, on its own branch and worktree. Never the thread that reviews.
-- Owner: material decisions, approval, squash merge and releases.
+- Owner: material decisions, approval, squash merge and releases. A roadmap agent also merges only if
+  `docs/roadmap-agent.md` exists on `main`, within its limits.
 
 ## Start-up
 
