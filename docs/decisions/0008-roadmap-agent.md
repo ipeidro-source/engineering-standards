@@ -10,8 +10,8 @@ The owner wants to agree a roadmap once and let an agent carry it out, with regu
 This moves the owner's control from each Pull Request to the roadmap, the specifications and the
 release.
 
-The pilot runs only in youtube-smart-downloader, with an exception for that
-repository only. This text records the starting point, to be corrected with what the pilot shows.
+The pilot runs only in youtube-smart-downloader, with an exception for that repository only. This
+text records the starting point, to be corrected with what the pilot shows.
 
 ## Decided by the owner
 
@@ -20,20 +20,28 @@ repository only. This text records the starting point, to be corrected with what
 - The agent has the Issues implemented in order, with review in a separate context and at most
   three attempts, merges the Pull Requests and asks when something is not clear.
 - In the pilot, merges are delegated from the first day.
-- A high-level report at least daily, and regular notices of progress and quota.
+- Notices when an Issue is closed, when something is blocked and when the roadmap ends, with the
+  progress and the quota. A daily report only if the development lasts more than one day.
+- The owner approves each OpenSpec Change before its implementation, and merges its Pull Request
+  or asks the roadmap agent to do it.
+- No daily limit of Issues. If one needs a manual check, another independent one can go first.
+  If there is none, the work stops until the owner validates.
+- The release is always manual.
+- The conversation of the roadmap agent is the channel to follow the handoffs between agents, ask
+  and change priorities. The handoffs are not logged in GitHub, where they would be public.
+- The titles of the conversations start with the role.
 
 ## Proposed, to validate in the pilot
 
 - The sections of the roadmap Issue. It is not a file because each change of state would need a
   Pull Request.
 - Only Issues in the milestone, and the owner's approval for what enters in mid-version.
-- One Issue at a time and at most two per day at the beginning.
+- One Issue at a time.
+- The exact format of the titles, and `SPEC` as a separate role.
 - The merge conditions, stricter than the automated review: `READY` on the exact head commit, also
   for documentation.
 - What stays reserved to the owner. It includes the files that define the checks: an agent that
   could change them could also approve itself.
-- The stops after the first three merges and before each release.
-- Notices every three hours during the day, only with changes, and a report every evening.
 - In public repositories, only Issues chosen by the owner, and approvals only in the conversation.
 - Everything else in the template that is not in the previous list, such as the pause, the reverts
   and the locked roadmap Issue.
@@ -44,7 +52,8 @@ repository only. This text records the starting point, to be corrected with what
   `docs/roadmap-agent.md`, from `templates/roadmap-agent.md`, in a Pull Request that the owner
   merges. Deleting the file ends the delegation.
 - `policies/agents.md` (rule 9), `policies/git-github.md`, `policies/private-repositories.md`,
-  `templates/AGENTS.md` and `templates/claude-project.md` admit that single exception to the human merge.
+  `templates/AGENTS.md` and `templates/claude-project.md` admit that single exception to the
+  human merge.
 
 ## Known limits
 
@@ -56,13 +65,26 @@ repository only. This text records the starting point, to be corrected with what
   omission visible afterwards.
 - Cloud sessions cannot access GitHub Projects (error 403), so a board cannot be the source of the
   state.
+- The handoffs that the owner sees are written by the agents: they are a summary, not a recording,
+  and an agent can forget one. For this reason the roadmap agent checks the Pull Requests and CI
+  before it answers.
+- If the roadmap agent is in the middle of a task, it can take time to answer.
 - No tool was found that shows an agent the consumption of the subscription.
+
+## Alternatives not chosen
+
+- A log of the handoffs in the roadmap Issue: it would be public.
+- The main chat of the project: it would mix the handoffs with the rest.
+- A separate conversation only to follow the work: one more agent that uses quota, answers second
+  hand and cannot change priorities.
+- Telegram: possible later, if the channel is what fails. It would not be used to orchestrate.
 
 ## Before merging this
 
 1. The pilot has completed at least one version, from the roadmap to the release.
 2. Review with the owner: blocking failures found after a merge, reverts, how often the agent had
-   to ask, Issues that reached three reviews, use of quota and usefulness of the reports.
+   to ask, Issues that reached three reviews, use of quota, handoffs that were not notified
+   and usefulness of the reports.
 3. Correct the template with the result, move the proposals that worked to "Decided" and remove
    the others.
 4. Assign the version, record the state in `adoption.md` and update the README.

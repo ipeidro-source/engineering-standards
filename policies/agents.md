@@ -21,7 +21,8 @@
 6. Agents ask before material decisions, never claim unexecuted validation, track every
    out-of-scope finding in an Issue, and never run paid inference or consume quota
    without explicit authorization. Rule 8 is a standing authorization for its reviews only,
-   and rule 9 for the agents that implement and review the Issues of an approved roadmap.
+   and rule 9 for the agents that specify, implement and review the Issues of an
+   approved roadmap.
 7. Authorization to implement a task covers commits, pushes and PR updates on that
    branch only; never merge (except rule 9), tag, release, rewrite history or touch other
    branches.
