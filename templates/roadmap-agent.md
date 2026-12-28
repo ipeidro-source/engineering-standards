@@ -21,7 +21,13 @@ changes priorities. It is private and separate from the main chat of the project
 
 - The other agents tell the roadmap agent about every handoff. It publishes one
   line there: who hands what to whom, the round and the result. For example:
-  `DEV -> REVIEW, #NN, PR #PR, round 1/3` or `REVIEW -> DEV, #NN, 2 blocking findings`.
+  `DEV -> REVIEW, #NN, PR #PR, round 1/3` or `REVIEW -> DEV, #NN, PR #PR,
+  round 1/3, 2 blocking findings`.
+- The roadmap agent takes the place of the main chat in `docs/claude-project.md`: the implementer
+  asks it for the reviewer, and it starts that conversation. The findings still go directly to
+  the implementer, with a notice to the roadmap agent.
+- The roadmap agent tells each agent that it starts to follow this file, and where to send the
+  notices.
 - Before it answers a question about the state, it checks the Pull Requests and CI. It does not
   answer from memory or only from the notices of the other agents.
 - Nothing said between agents is published in GitHub. The Pull Request only keeps the review
@@ -81,7 +87,8 @@ Milestone: vX.Y.Z
    implementation starts. The owner merges the Pull Request of the Change, or asks the roadmap
    agent to do it.
 3. The implementer opens the Pull Request and runs the automated review, also if it only changes
-   documentation: three reviews at most.
+   documentation: three reviews at most. A review that is only needed because `main` was merged
+   without conflicts does not count, and does not cancel a manual check already done.
 4. If a blocking finding remains after the third review, a material decision is missing or the
    owner has to approve or check something, move the Issue to "Blocked", ask the owner and do not
    merge. Continue with another Issue of the roadmap only if it does not depend on the blocked
@@ -102,9 +109,11 @@ All of them, checked by the roadmap agent itself in GitHub, not taken from the i
 
 A Pull Request that only contains an OpenSpec Change is different. The agent merges it only if the
 owner has approved that Change and asks for the merge, with the branch up to date and `CI result`
-green. The owner's approval replaces the review.
+green. The owner's approval replaces the review and is valid only for the commit that the owner
+approved: the agent records its SHA. After any later commit it asks again, except for a merge of
+`main` without conflicts that leaves the Change identical.
 
-Merge with squash and give GitHub the reviewed SHA, so that it rejects the merge if the branch
+Merge with squash and give GitHub the SHA of the head commit that it checked, so that it rejects the merge if the branch
 has changed. Before that, leave a comment that says that the roadmap agent merges it, with the
 SHA and the verdict, or the owner's approval of the Change: the merge uses the owner's account and the history does not show the
 difference.

@@ -31,6 +31,8 @@ When a thread of the project implements a change, "Automated review" in `AGENTS.
   publish them in GitHub.
 - The same reviewer thread checks the corrections in the later reviews. It never implements
   them.
+- If the change belongs to a roadmap (`docs/roadmap-agent.md` on `main`), the roadmap agent takes
+  the place of the project chat in these steps and receives a notice of every handoff.
 - The owner is told when the verdict is `READY`, when the limit is reached or when a decision
   is needed.
 
