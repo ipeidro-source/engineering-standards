@@ -81,16 +81,17 @@ review.
   Requests, which would count the same work twice. Its percentage counts closed Issues, not
   effort. The roadmap Issue is not in it.
 - The agent can propose new Issues, another order or other groups. Only the owner approves them, also
-  in the middle of a version. The agent can only take an Issue out of a group on its own.
+  in the middle of a version. Without asking, the agent can take an Issue out of a
+  group, but not add one.
 
 ```markdown
 Milestone: vX.Y.Z
 
 ## In progress
-- [ ] #NN
+- [ ] #NN + #NN (one Pull Request)
 
 ## Blocked or waiting for the owner
-- [ ] #NN: what is needed
+- [ ] #NN: what is needed, and its group if it has one
 
 ## Next, in order
 1. #NN
@@ -154,7 +155,8 @@ The roadmap agent checks all of them itself:
 
 A Pull Request of Changes is different. The agent merges it only if the first condition is met,
 the owner has approved every Change in it in this conversation, directly or by accepting the roadmap
-that lists it, and the four checks of section 8 of `AGENTS.md` pass.
+that lists it, and the four checks of section 8 of `AGENTS.md` pass. To remove the Change of a
+discarded Issue, the owner approves the removal here and only check 1 applies.
 
 Merge with squash and give GitHub the SHA of the head commit that it checked, so that it rejects
 the merge if the branch has changed. Before that, leave a comment that says that the roadmap agent
