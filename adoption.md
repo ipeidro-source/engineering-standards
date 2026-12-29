@@ -11,7 +11,7 @@ of its release.
 | Applied version | **v1.7.0** since 2026-12-29; adoption completed on 2026-12-27 (its decision 0001). |
 | Exception: language | Documentation, docstrings, Issues and PRs in Spanish until a tracked translation Issue is scheduled. Files must not mix languages. |
 | Exception: branch protection | Accepted standard exception for private repositories (policies/private-repositories.md). |
-| Exception: release | It has the release workflow without a distributable product, because the owner wants to publish the versions of every repository in the same way (its decision 0002). The release has the tag and the notes, without artifacts, checksums or provenance. |
+| Release | No distributable product yet: the release workflow publishes only the tag and the notes (its decision 0002, `policies/releases.md`, point 6). |
 | Exception: bootstrap | Keeps its own script, which also prepares Codex and the Docker images. |
 | Exception: OpenSpec requirements | Headings have no `REQ-NNNN` codes. The platform will assign them (its contract D03). |
 | Exception: terminal | `scripts/dev-env.sh` prepares each bash terminal instead of the PATH entry in `settings.json`. It checks the environment before each uv command and keeps the worktrees of several agents apart. Linux only, so it is not a candidate for the other repositories. |
