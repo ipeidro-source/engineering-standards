@@ -25,7 +25,8 @@ Mandatory in every repository.
    `change:approved` or `change:not-needed`. An Issue without any of them is not classified yet.
 9. **Preparation in advance**: a Change can be written, validated and approved without implementing
    it, so that the owner's approval does not stop the development later:
-   - It has its own draft Pull Request, so that CI validates it and the approval refers to a commit.
+   - It goes in a draft Pull Request of Changes, alone or with others that do not overlap, so that
+     CI validates it, the approval refers to a commit and the owner can approve several at once.
    - It is merged when the implementation starts, and only if it is still valid. `MODIFIED`
      replaces the whole requirement, so an old Change would undo what came later. This is also why
      the second of two Changes that overlap waits and is approved again.

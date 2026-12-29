@@ -36,7 +36,7 @@ Only an explicit choice of "Roadmap" by the owner delegates merges. An answer th
 The owner can pause a roadmap or go back to "Owner review" at any time and in any conversation: the agent that hears it tells the roadmap agent at once. Only the owner resumes a pause, and only another explicit choice returns to "Roadmap".
 
 ### Automated review
-Before a Pull Request is reported as ready, in both modes, it is reviewed and corrected without waiting for the owner. Pull Requests that only change the `documentation` paths of `.github/ci-policy.toml` skip this in "Owner review", unless they change `AGENTS.md`, `CLAUDE.md`, `docs/claude-project.md` or `docs/roadmap-agent.md`, or the owner asks for it. A Pull Request that only changes files in `openspec/changes/<id>/` skips it too, in both modes: the owner's approval replaces it (section 8). With any other file, it needs the review.
+Before a Pull Request is reported as ready, in both modes, it is reviewed and corrected without waiting for the owner. Pull Requests that only change the `documentation` paths of `.github/ci-policy.toml` skip this in "Owner review", unless they change `AGENTS.md`, `CLAUDE.md`, `docs/claude-project.md` or `docs/roadmap-agent.md`, or the owner asks for it. A Pull Request of Changes, which only changes files in the `openspec/changes/<id>/` folders of active Changes, skips it too, in both modes: the owner's approval replaces it (section 8). With any other file, it needs the review.
 
 | | Who starts the reviewer | Who receives the result |
 |---|---|---|
@@ -45,7 +45,7 @@ Before a Pull Request is reported as ready, in both modes, it is reviewed and co
 | Claude Code, "Owner review" | The implementer, as the `pr-reviewer` subagent | The implementer |
 | Claude Code, "Roadmap" | The roadmap agent, as the `pr-reviewer` subagent | The roadmap agent, which passes it unchanged to the implementer |
 
-1. The implementer passes the local validation, consolidates the Change if there is one (section 8), opens the Pull Request and waits for a green CI. Then the reviewer starts. It gets only the commit, the Pull Request number, the Change, Issue or literal request of the owner and, in later reviews, the previous findings with their answers. Do not edit the tree while a subagent reviews it.
+1. The implementer passes the local validation, consolidates the Changes if there are any (section 8), opens the Pull Request and waits for a green CI. Then the reviewer starts. It gets only the commit, the Pull Request number, the Changes, Issues or literal request of the owner and, in later reviews, the previous findings with their answers. Do not edit the tree while a subagent reviews it.
 2. The implementer corrects the blocking findings, or rejects them with a reason. It handles the others as section 8 says. It does not extend the scope; if the approved Change has to be modified, it stops and asks the owner.
 3. After corrections or rejections, wait for a green CI and ask for another review, to the same reviewer if it is a thread. The limit is two rounds of corrections, so three reviews. If blocking findings remain, stop and let the owner decide.
 4. After a `READY` verdict, any new commit needs a review too. What counts for the limit:
@@ -69,6 +69,14 @@ Run the canonical commands in `docs/development.md` locally before pushing. CI i
 ## 7. Git, PRs and CI
 Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge or touch other branches, except the roadmap agent within its limits (section 3). Never tag, start the release workflow, force-push or rewrite history.
 
+**Grouping**: fewer Pull Requests mean fewer CI runs and less waiting, but a big one is harder to review and one problem stops all of it.
+- Two or three small Issues can share a Pull Request if they touch the same files or the same function. A whole version never goes in one.
+- The agent proposes the groups and the owner approves them, with the roadmap if there is one. Without that approval, each Issue has its own Pull Request.
+- Always alone: delicate work (security, permissions, secrets, user data, new dependencies), anything in `.github/`, and what needs a check by the owner before the merge.
+- One commit or more for each Issue, never one commit for several, with the Issue number in the message but no closing keyword. This is for the review: the squash joins them, so they are also undone together.
+- The Pull Request has one `Closes #NN` line for each Issue that it completes.
+- If one Issue holds up the others, or turns out to be one of those that go alone, take it out with revert commits, including its consolidation, and remove its `Closes` line. It continues in its own Pull Request. This change counts for the limit of reviews (section 3). Two Issues with the same Change cannot be separated without a new approval of it (section 8).
+
 ## 8. Technical debt, Issues and Changes
 Every finding is fixed and validated, or recorded in an Issue (impact, priority P0–P3, acceptance criteria, source link), or explicitly discarded with a reason. Search before creating. An Issue is not authorization to implement.
 
@@ -83,16 +91,18 @@ New or modified observable behavior needs an OpenSpec Change, approved by the ow
 
 Who writes the Change sets `change:proposed`. Who receives the owner's approval sets `change:approved` and records the approved SHA in the Pull Request of the Change. If an Issue with `change:not-needed` turns out to change observable behavior, stop its implementation and set `change:needed`.
 
-- **Preparation**: a Change can be written and approved at any time without implementing it. It lives in its own draft Pull Request, linked from the Issue and with nothing else in it. Only in "Owner review", it can also be the first commit of the Pull Request that implements it, which then waits for the approval before the implementation.
-- **Approval**: it is for the content of `openspec/changes/<id>/` at one commit. The label informs, but it does not prove the approval.
-- **Start**: when the owner starts the Issue, or accepts it in a roadmap, an approved Change needs no other approval. Its Pull Request is merged just before the implementation starts: by the owner in "Owner review", or by the roadmap agent in "Roadmap". Before that, the agent checks that all this is true:
-  1. The branch is updated with `main`, CI is green, and `git diff --name-only origin/main...HEAD` only lists files in `openspec/changes/<id>/`.
+- **Preparation**: a Change can be written and approved at any time without implementing it. It lives in a draft Pull Request of Changes, linked from the Issue. That Pull Request can have several Changes, so that the owner approves them at once, but nothing else. Two Changes that overlap do not share it: if their Issues are in the same group, write one Change for both. Only in "Owner review", it can also be the first commit of the Pull Request that implements it, which then waits for the approval before the implementation.
+- **Approval**: it is for each Change: the content of its `openspec/changes/<id>/` at one commit. A later commit that only touches another Change does not affect it. The label informs, but it does not prove the approval.
+- **Start**: when the owner starts the Issue, or accepts it in a roadmap, an approved Change needs no other approval. Its Pull Request is merged just before the implementation of the first of its Issues starts: by the owner in "Owner review", or by the roadmap agent in "Roadmap". Before that, the agent checks that all this is true for every Change in it:
+  1. The branch is updated with `main`, CI is green, and `git diff --no-renames --name-only origin/main...HEAD` only lists files in the `openspec/changes/<id>/` folders of those approved Changes, never in `openspec/changes/archive/`.
   2. `git diff <approved SHA> HEAD -- openspec/changes/<id>` is empty.
   3. Since the approval, `main` has not changed any requirement that the Change modifies, removes or renames, or added one that the Change adds.
   4. It does not overlap with an approved Change that goes before it and is not consolidated yet, in `main` or in a draft Pull Request. Two Changes overlap if they have the same requirement, new or existing, of the same capability.
-- **New approval**: if check 2 or 3 fails, or the content has to change, the Issue goes back to `change:proposed` and the owner approves it again at a new commit, even if the content stays the same.
+- **Later Issues**: a Change can be in `main` some time before its Issue starts. Then repeat checks 2 to 4 for it, on `main`.
+- **Partial approval**: if the owner does not approve one of the Changes, or one needs a new approval, move it to another Pull Request and merge the approved ones without it.
+- **New approval**: if check 2 or 3 fails, or the content has to change, the Issue goes back to `change:proposed` and the owner approves it again at a new commit, even if the content stays the same. If it was already in `main`, its correction goes in a new Pull Request of Changes.
 - **Overlap**: the owner sets the order. The second Change waits until the first is consolidated, and then it always needs a new approval.
-- **Consolidation**: the implementer moves the Change to `openspec/specs/` with `openspec archive`, in the Pull Request that completes it, when its acceptance criteria pass and before the automated review. This way the review and the merge cover it. That Pull Request is not merged without it.
+- **Consolidation**: the implementer moves the Change to `openspec/specs/` with `openspec archive`, in the Pull Request that completes it, when its acceptance criteria pass and before the automated review. This way the review and the merge cover it. A Pull Request that completes several Changes consolidates all of them, one by one, and is not merged if one is missing.
 
 ## 9. Dependencies and releases
 New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Only the owner starts a release, by hand, with the release workflow on `main`; it creates the tag after a green CI. Published artifacts are the ones CI tested.

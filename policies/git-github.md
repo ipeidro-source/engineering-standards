@@ -6,7 +6,9 @@
 2. **Default branch** `main`. All work on topic branches `<type>/<short-description>`
    (`feat/`, `fix/`, `docs/`, `ci/`, `chore/`, `refactor/`, `test/`). One branch and
    one worktree per line of work; never two agents in the same working tree, except the
-   read-only reviewer while the implementer waits (policies/agents.md).
+   read-only reviewer while the implementer waits (policies/agents.md). A Pull Request has one
+   Issue, or two or three small and related ones if the owner approves the group: "Grouping" in
+   section 7 of `templates/AGENTS.md`.
 3. **Merge**: squash only, performed manually by a human. No auto-merge, no merge
    queue, no bot merges (Dependabot included). Agents never merge, tag or publish. The only
    exception is the merge by a roadmap agent, in a development for which the owner chose that

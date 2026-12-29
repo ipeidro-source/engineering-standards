@@ -5,8 +5,9 @@ the repository. The mode starts when the owner chooses it for a development ("Wo
 [AGENTS.md](../AGENTS.md)). Without that explicit choice, or without this file on `main`, no agent
 merges.
 
-The roles, the automated review and the rules of the OpenSpec Changes are in sections 3 and 8 of
-`AGENTS.md`. They are not repeated here.
+The roles, the automated review, the grouping of Issues and the rules of the OpenSpec Changes are in
+sections 3, 7 and 8 of `AGENTS.md`. They are not repeated here. In this file, a group is the Issues
+that share a Pull Request. Often it is only one.
 
 ## Roadmap conversation
 
@@ -33,6 +34,8 @@ Each conversation has a title with its role, but not the state, which would soon
 | Implementer | `DEV #NN · <goal>` |
 | Reviewer | `REVIEW #NN · PR #PR` |
 
+With several Issues, the title has all their numbers: `DEV #NN #MM · <goal>`.
+
 ### In Claude Code
 
 - The roadmap agent starts the implementer in its own worktree. When that one hands over and waits,
@@ -51,20 +54,23 @@ review.
 ## Before any development
 
 1. The roadmap agent proposes which open Issues enter the next version, new or existing,
-   features or technical debt, in what order and with which `change:` label. The proposal says
-   clearly that accepting it delegates the merges to the agent. The owner decides.
+   features or technical debt, in what order, in which groups and with which `change:` label. The
+   proposal says clearly that accepting it delegates the merges to the agent. The owner decides.
 2. Each selected Issue has acceptance criteria, no open questions and its `change:` label. The ones
    with `change:approved` or `change:not-needed` can start at once. The others can enter too, but
    they wait for the owner's approval of their Change.
 3. The proposal lists the Changes already approved, with their Pull Request and approved SHA. When
    the owner accepts the roadmap, that confirms those approvals and authorizes the agent to merge
-   those Changes and start the development, without asking again. Each other Change is approved
-   before its Issue starts.
-4. The agent looks for overlaps between all the approved Changes that are not consolidated yet, in
-   `main` or in a draft Pull Request. The proposal shows them, with the order.
-5. The last Issue is the version change, with the label `change:not-needed`, because the release
+   those Changes and start the development, without asking again.
+4. The missing Changes are written together after that, in one Pull Request if they do not overlap,
+   so that the owner approves them at once. Meanwhile, the groups that do not need them can start.
+   Each Change is approved before its Issue starts.
+5. The agent looks for overlaps between all the approved Changes that are not consolidated yet, in
+   `main` or in a draft Pull Request. The proposal shows them, with the order. It looks again when
+   the missing Changes are written.
+6. The last Issue is the version change, with the label `change:not-needed`, because the release
    workflow needs it in `main`. A repository without a release workflow does not need it.
-6. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
+7. The agent creates the milestone and the roadmap Issue. The owner pins that Issue and locks
    its conversation, so that only collaborators can comment.
 
 ## Roadmap Issue and milestone
@@ -74,8 +80,8 @@ review.
 - The milestone has the name of the next version (`vX.Y.Z`) and contains its Issues, never Pull
   Requests, which would count the same work twice. Its percentage counts closed Issues, not
   effort. The roadmap Issue is not in it.
-- The agent can propose new Issues or another order. Only the owner approves them, also in the
-  middle of a version.
+- The agent can propose new Issues, another order or other groups. Only the owner approves them, also
+  in the middle of a version. The agent can only take an Issue out of a group on its own.
 
 ```markdown
 Milestone: vX.Y.Z
@@ -88,25 +94,26 @@ Milestone: vX.Y.Z
 
 ## Next, in order
 1. #NN
-2. #NN
+2. #NN + #NN (one Pull Request)
 
 ## Done
 - [x] #NN, merged in #PR
 ```
 
-## Cycle of each Issue
+## Cycle of each group
 
-1. Take the first Issue of "Next". Work on one Issue at a time, without a daily limit: the release
+1. Take the first group of "Next". Work on one group at a time, without a daily limit: the release
    sets the pace.
-2. Depending on its label:
-   - `change:not-needed`: start the implementer.
-   - `change:approved`, and confirmed by the owner in this conversation: do the four checks of
-     "Start" in section 8 of `AGENTS.md`, merge its Pull Request if it is not in `main` yet, and
-     start the implementer. The roadmap agent can update that branch with `main` if there are no
-     conflicts. Ask the owner only if section 8 requires a new approval.
+2. Depending on the label of each Issue. The implementer starts when all the Issues of the group are
+   ready:
+   - `change:not-needed`: it is ready.
+   - `change:approved`, and confirmed by the owner in this conversation: do the checks of
+     "Start" in section 8 of `AGENTS.md` and merge its Pull Request of Changes if it is not in `main`
+     yet. The roadmap agent can update that branch with `main` if there are no conflicts. Ask the
+     owner only if section 8 requires a new approval.
    - Any other case: have the Change written if it is missing, and wait for the owner's approval.
-     Approving it in this conversation also authorizes the agent to merge its Pull Request, as in the
-     previous case. Meanwhile, the Issue is "Blocked".
+     Approving it in this conversation also authorizes the agent to merge it, as in the previous
+     case. Meanwhile, the Issue is "Blocked".
 3. The implementer works and the automated review runs. In this mode it also runs for Pull Requests
    that only change documentation, and after a merge of `main`. If the implementer finds that an
    Issue with `change:not-needed` changes observable behavior, the Issue goes to "Blocked".
@@ -114,12 +121,15 @@ Milestone: vX.Y.Z
    real device, and whether they are needed before the merge or can wait for the test of the
    version. If in doubt, before the merge. A check already done stays valid, unless the merged
    `main` changed what was tested.
-5. If every merge condition is met, merge, check that the Issue is closed and update the roadmap.
+5. If every merge condition is met, merge, check that all the Issues of the group are closed and
+   update the roadmap.
 
 **Blocked**: if a blocking finding remains after the third review, a material decision is missing, or
 the owner has to approve, check or merge something, move the Issue to "Blocked", ask the owner and do
-not merge. Continue with another Issue of the roadmap only if it does not depend on the blocked one.
-If there is none, stop until the owner answers.
+not merge. If it is in a group, the others can continue without it, as "Grouping" in section 7 of
+`AGENTS.md` says; after the third review, only if the owner accepts it. Continue with another group
+of the roadmap only if it does not depend on the blocked Issue. If there is none, stop until the
+owner answers.
 
 If the owner works on an Issue of the roadmap by hand, mark it "In progress" and do not start an
 implementer for it. Before each push to a branch that the owner also uses, fetch it and keep the
@@ -132,22 +142,23 @@ The roadmap agent checks all of them itself:
 - The owner chose "Roadmap" for this development and accepted its roadmap directly in this
   conversation, or confirmed both here after a lost one. It is not paused, and the owner has not
   gone back to "Owner review".
-- The Pull Request implements an Issue of the approved roadmap and nothing else, or
-  is only the revert of a merge by this agent ("Going back").
+- The Pull Request implements one group of the approved roadmap, or what is left of it after taking
+  an Issue out, and nothing else. Or it is only the revert of a merge by this agent ("Going back").
 - In GitHub: the branch contains the latest `main` and `CI result` is green on its head commit.
 - From the reviewer, never from the implementer or the Pull Request: the last verdict is `READY`,
   and the full SHA that the reviewer gives is the head commit.
-- If it completes a Change, the Change is consolidated in `openspec/specs/`.
+- All the Changes that it completes are consolidated in `openspec/specs/`, and it has a `Closes` line
+  for each Issue that it completes and for no other.
 - No check that the owner has to do before the merge is pending.
-- It does not touch anything reserved to the owner.
+- It does not touch anything reserved to the owner. An Issue that does it goes alone.
 
-A Pull Request that only contains an OpenSpec Change is different. The agent merges it only if the
-first condition is met, the owner has approved that Change in this conversation, on its own or by
-accepting the roadmap that lists it, and the four checks of section 8 of `AGENTS.md` pass.
+A Pull Request of Changes is different. The agent merges it only if the first condition is met,
+the owner has approved every Change in it in this conversation, directly or by accepting the roadmap
+that lists it, and the four checks of section 8 of `AGENTS.md` pass.
 
 Merge with squash and give GitHub the SHA of the head commit that it checked, so that it rejects
 the merge if the branch has changed. Before that, leave a comment that says that the roadmap agent
-merges it, with the SHA and the verdict, or the owner's approval of the Change: the merge uses the
+merges it, with the SHA and the verdict, or the owner's approval of the Changes: the merge uses the
 owner's account and the history does not show the difference.
 
 ## Reserved to the owner
@@ -183,7 +194,7 @@ Tags, releases, repository settings and rulesets are never delegated.
 - **Going back**: a merge that causes a problem is undone with a revert Pull Request, never by
   rewriting history. It goes before any other work. The agent can merge the revert of its own
   merges without a new Issue in the roadmap, with all the other merge conditions, and tells the
-  owner at once. The reverted Issue is reopened and goes back to "Blocked".
+  owner at once. All the Issues of that merge are reopened and go back to "Blocked".
 - **AI use**: the mode authorizes only the agents that specify, implement and review the Issues of
   the roadmap. It never covers paid inference or product features that consume quota. When the usage
   limit is reached, stop, and resume from the roadmap Issue.

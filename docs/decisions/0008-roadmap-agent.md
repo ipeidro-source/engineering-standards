@@ -29,6 +29,10 @@ the reviewer.
 - **State of the Changes**: needed, proposed, approved or not needed, with labels, for every
   repository and mode. A Change approved in advance is merged and developed without another
   approval, except if it is no longer valid. Overlaps between approved Changes are checked.
+- **Fewer Pull Requests**: one for all the Changes of a roadmap, and groups of two or three small
+  Issues that touch the same code, proposed by the agent and approved by the owner. What is delicate,
+  `.github/` or needs a check by the owner goes alone. With branches that must be up to date, each
+  merge repeats the CI of the others, so this reduces the waiting.
 - **Consolidation before the review**: the implementer does it, so the review and the merge cover
   it. Before, it waited for an acceptance that nobody gave in a delegated merge.
 - **The release is always manual** (0009).
@@ -64,6 +68,8 @@ the reviewer.
 - A separate conversation only to follow the work: one more agent that uses quota, answers second
   hand and cannot change priorities.
 - Telegram: possible later, if the channel is what fails. It would not be used to orchestrate.
+- A whole version in one Pull Request: worse review, one problem stops everything, and one reserved
+  file leaves the whole merge to the owner.
 
 ## Consequences
 
@@ -71,6 +77,7 @@ the reviewer.
   forms progressively, and classify the open Issues when they do. GitHub ignores the labels of a
   form that do not exist in the repository.
 - Each development starts with one more question.
+- The Issues of a group are undone together, because they are one commit in `main`.
 - A Change approved long before its implementation can be out of date. The checks find a changed
   requirement, not a decision that no longer makes sense.
 - `shared/openspec/config.yaml` and the proposal template no longer ask for a human review, because
