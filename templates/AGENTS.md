@@ -15,20 +15,41 @@ GitHub is the single source of truth. Read selectively, only what the task needs
 Inspect actual code, configuration and tests. Report contradictions; do not silently redefine.
 
 ## 3. Roles and workflow
-- The owner makes material decisions (scope, domain, architecture, technology), approves, squash-merges and starts the releases. Only if `docs/roadmap-agent.md` exists on `main`, a roadmap agent also merges, within the limits of that file.
-- Implementing agents work on a dedicated branch and Git worktree per line of work; never two agents in one tree, except the read-only reviewer while the implementer waits.
-- Review happens in a fresh context, never in the context that implemented the change: see "Automated review".
+| Role | Does | Never |
+|---|---|---|
+| Owner | Makes material decisions (scope, domain, architecture, technology), chooses the working mode, approves the OpenSpec Changes, merges and starts the releases | |
+| Change author | Writes the OpenSpec Change of an Issue. In "Owner review" the implementer can do it | Merges |
+| Implementer | Code, tests, documentation and Pull Request, on its own branch and worktree. Corrects the findings | Merges, or reviews its own work |
+| Reviewer | Reviews one commit in a fresh context, following `.claude/agents/pr-reviewer.md`. Read-only | Implements or merges |
+| Roadmap agent | Only in the "Roadmap" mode: starts the other agents and merges, within the limits of `docs/roadmap-agent.md` | Writes Changes, implements or reviews |
+
+- One branch and Git worktree per line of work; never two agents in one tree, except the reviewer while the implementer waits.
 - Ask before material decisions; make routine choices autonomously and state assumptions.
 
-### Automated review
-Before reporting a Pull Request as ready, the implementing agent gets it reviewed and corrects it without waiting for the owner. Pull Requests that only change the `documentation` paths of `.github/ci-policy.toml` skip this, unless they change `AGENTS.md`, `CLAUDE.md` or `docs/claude-project.md`, or the owner asks for it.
-1. Pass the local validation, open the Pull Request and wait for a green CI. Then start a reviewer with a fresh context that follows `.claude/agents/pr-reviewer.md`: the `pr-reviewer` subagent in Claude Code, or a separate thread in the chat project. Give it only the commit, the Pull Request number, the Change, Issue or literal request of the owner and, in later reviews, the previous findings with their answers. Do not edit the tree while a subagent reviews it.
-2. Correct the blocking findings, or reject them with a reason. Handle the others as section 8 says. Do not extend the scope; if the approved Change has to be modified, stop and ask the owner.
-3. After corrections or rejections, wait for a green CI and ask for another review. The limit is two rounds of corrections, so three reviews. If blocking findings remain, stop and let the owner decide.
-4. After a `READY` verdict, any new commit needs a review too, except a merge of `main` without conflicts. A change that the owner asks for starts a new cycle with its own limit. Any other change counts in the current one; if the limit is already reached, the owner decides.
-5. Record in the "Validation" section of the Pull Request the last commit reviewed, the verdict, the number of reviews and the open or rejected findings. If the review could not run, say so and do not report the Pull Request as ready.
+### Working mode
+Before a development starts, the agent that receives the request asks the owner explicitly which mode to use, unless the owner has already said it for that development:
+- **Owner review**: the owner reviews and merges each Pull Request.
+- **Roadmap**: the owner agrees a roadmap and approves its Changes. A roadmap agent has its Issues implemented and merges their Pull Requests. It exists only if `docs/roadmap-agent.md` is on `main`; if not, do not ask: say that the mode is "Owner review".
 
-The owner authorizes the AI use of these reviews, and of nothing else except what `docs/roadmap-agent.md` allows, if it exists on `main`. A `READY` verdict does not replace CI, the manual checks or the owner's approval and merge, except as that file says.
+Only an explicit answer of the owner delegates merges. Without it, the mode is "Owner review". The answer is valid for that development only: one roadmap, or one task. The agent that starts another one tells it the mode, so that the owner is asked once. The owner can go back to "Owner review" at any time.
+
+### Automated review
+Before a Pull Request is reported as ready, in both modes, it is reviewed and corrected without waiting for the owner. Pull Requests that only change the `documentation` paths of `.github/ci-policy.toml` skip this in "Owner review", unless they change `AGENTS.md`, `CLAUDE.md`, `docs/claude-project.md` or `docs/roadmap-agent.md`, or the owner asks for it. A Pull Request that only contains an OpenSpec Change skips it too, in both modes: the owner's approval replaces it (section 8).
+
+| | Who starts the reviewer | Who receives the result |
+|---|---|---|
+| Claude project, "Owner review" | The project chat, in a new thread, when the implementer asks for it | The implementer, directly |
+| Claude project, "Roadmap" | The roadmap agent, in a new thread, when the implementer asks for it | The implementer and the roadmap agent, directly |
+| Claude Code, "Owner review" | The implementer, as the `pr-reviewer` subagent | The implementer |
+| Claude Code, "Roadmap" | The roadmap agent, as the `pr-reviewer` subagent | The roadmap agent, which passes it unchanged to the implementer |
+
+1. The implementer passes the local validation, consolidates the Change if there is one (section 8), opens the Pull Request and waits for a green CI. Then the reviewer starts. It gets only the commit, the Pull Request number, the Change, Issue or literal request of the owner and, in later reviews, the previous findings with their answers. Do not edit the tree while a subagent reviews it.
+2. The implementer corrects the blocking findings, or rejects them with a reason. It handles the others as section 8 says. It does not extend the scope; if the approved Change has to be modified, it stops and asks the owner.
+3. After corrections or rejections, wait for a green CI and ask for another review, to the same reviewer if it is a thread. The limit is two rounds of corrections, so three reviews. If blocking findings remain, stop and let the owner decide.
+4. After a `READY` verdict, any new commit needs a review too, except, in "Owner review", a merge of `main` without conflicts. A change that the owner asks for starts a new cycle with its own limit. Any other change counts in the current one; if the limit is already reached, the owner decides.
+5. The implementer records in the "Validation" section of the Pull Request the last commit reviewed, the verdict, the number of reviews and the open or rejected findings. The findings are not published anywhere else in GitHub. If the review could not run, say so and do not report the Pull Request as ready.
+
+The owner authorizes the AI use of these reviews and, in the "Roadmap" mode, of the agents of that roadmap, and of nothing else. A `READY` verdict does not replace CI or the manual checks. In "Owner review" it does not replace the owner's approval and merge either.
 
 ## 4. Language
 English for every repository artifact. Conversation with the owner may be in Spanish.
@@ -40,12 +61,30 @@ Typed (strict checker), classic and efficient, standard library first, no specul
 Run the canonical commands in `docs/development.md` locally before pushing. CI is a verification gate, not an edit-test loop. Report exactly which checks ran; never claim unexecuted validation.
 
 ## 7. Git, PRs and CI
-Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge (except the roadmap agent, section 3), tag, start the release workflow, force-push, rewrite history or touch other branches.
+Conventional Commits PR titles (they become the squash commit). One cohesive commit or a few logical ones. Fill the PR template: goal, linked Issues, changes, validation, risks. Inspect the final CI run of the head commit. Never merge or touch other branches, except the roadmap agent within its limits (section 3). Never tag, start the release workflow, force-push or rewrite history.
 
-## 8. Technical debt and Issues
+## 8. Technical debt, Issues and Changes
 Every finding is fixed and validated, or recorded in an Issue (impact, priority P0–P3, acceptance criteria, source link), or explicitly discarded with a reason. Search before creating. An Issue is not authorization to implement.
 
-One label says if the Issue needs an OpenSpec Change: `change:needed`, `change:proposed` (written, waits for the owner), `change:approved` or `change:not-needed`. When the owner asks for it, prepare a Change in advance in its own draft Pull Request, linked from the Issue, without implementing it. The owner approves its content at one commit; record the SHA in the Pull Request. The label alone does not prove the approval. Merge conditions when the implementation starts: branch updated with `main`, green CI, `openspec/changes/<id>/` identical to the approved commit, and no change in `main` since then to the requirements that it modifies, removes or renames, and no overlap (the same requirement) with an approved Change that goes before it and is not consolidated yet. The owner sets the order of two that overlap, in the roadmap if there is one. If its content has to change, or `main` changed one of those requirements, it goes back to `change:proposed` and the owner approves it again.
+New or modified observable behavior needs an OpenSpec Change, approved by the owner before the implementation. One label in each Issue says its state:
+
+| Label | Meaning |
+|---|---|
+| `change:needed` | It needs a Change that is not written yet |
+| `change:proposed` | The Change is written and waits for the owner's approval |
+| `change:approved` | The owner approved the Change |
+| `change:not-needed` | It does not need a Change |
+
+- **Preparation**: a Change can be written and approved at any time without implementing it. It lives in its own draft Pull Request, linked from the Issue and with nothing else in it.
+- **Approval**: it is for the content of `openspec/changes/<id>/` at one commit. Record its SHA in the Pull Request. The label informs, but it does not prove the approval.
+- **Start**: when the owner starts the Issue, or accepts it in a roadmap, an approved Change needs no other approval. Merge its Pull Request just before the implementation starts, if all this is true:
+  1. The branch is updated with `main` and CI is green.
+  2. `git diff <approved SHA> HEAD -- openspec/changes/<id>` is empty.
+  3. Since the approval, `main` has not changed any requirement that the Change modifies, removes or renames.
+  4. It does not overlap with an approved Change that goes before it and is not consolidated yet, in `main` or in a draft Pull Request. Two Changes overlap if they have the same requirement, new or existing, of the same capability.
+- **New approval**: if check 2 or 3 fails, or the content has to change, the Issue goes back to `change:proposed` and the owner approves it again at a new commit, even if the content stays the same.
+- **Overlap**: the owner sets the order. The second Change waits until the first is consolidated, and then it always needs a new approval.
+- **Consolidation**: the implementer moves the Change to `openspec/specs/` with `openspec archive`, in the Pull Request that completes it, when its acceptance criteria pass and before the automated review. This way the review and the merge cover it. That Pull Request is not merged without it.
 
 ## 9. Dependencies and releases
 New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Only the owner starts a release, by hand, with the release workflow on `main`; it creates the tag after a green CI. Published artifacts are the ones CI tested.

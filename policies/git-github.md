@@ -9,7 +9,8 @@
    read-only reviewer while the implementer waits (policies/agents.md).
 3. **Merge**: squash only, performed manually by a human. No auto-merge, no merge
    queue, no bot merges (Dependabot included). Agents never merge, tag or publish. The only
-   exception is the merge by a roadmap agent (policies/agents.md, rule 9).
+   exception is the merge by a roadmap agent, in a development for which the owner chose that
+   mode (policies/agents.md, rule 9).
 4. **PR title** follows Conventional Commits (`type(scope): summary`), because it
    becomes the squash commit. PR body uses the repository PR template.
 5. **Ruleset `Protect main`** (identical in every repository):
