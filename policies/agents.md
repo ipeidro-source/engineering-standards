@@ -36,9 +36,9 @@
 9. **Working mode**: at the start of each development the owner is asked explicitly how to work
    ("Working mode" in `templates/AGENTS.md`):
    - "Owner review" is the default: only the owner merges.
-   - "Roadmap" delegates the merges to a roadmap agent for that development only, once the owner
-     has agreed the roadmap and approved its Changes. The procedure and its limits are in
-     `templates/roadmap-agent.md`.
+   - "Roadmap" delegates the merges to a roadmap agent for that development only. The owner
+     agrees the roadmap first and approves each Change before its Issue starts. The procedure
+     and its limits are in `templates/roadmap-agent.md`.
    - It needs two things: `docs/roadmap-agent.md` on `main`, copied from that template and merged
      by the owner, and the owner's explicit choice. The file alone does not delegate anything.
    - Tags, releases and repository settings are never delegated.

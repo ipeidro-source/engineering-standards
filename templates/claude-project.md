@@ -18,7 +18,7 @@ The roles, the working mode and the automated review are in section 3 of
 ## The project chat and its threads
 
 - In the project chat, Claude helps the owner as product owner and architect. It does not implement
-  there: each implementation, review or roadmap has its own thread.
+  there: each Change, implementation, review or roadmap has its own thread.
 - When the owner asks for a development, the project chat asks for the working mode before it starts
   the thread, and tells the thread the answer.
 - In "Owner review", the owner is told when the verdict is `READY`, when the limit of reviews is
