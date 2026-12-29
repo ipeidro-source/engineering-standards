@@ -30,4 +30,4 @@ CI of the release, so a failure left a tag without a release.
 - Agents use the owner's account, so GitHub cannot tell who started the release. That an agent
   does not do it is a rule, not a technical block. It was already so with the tags.
 - There is no shared workflow yet, because each product builds and tests different files. The first
-  repository that adopts it validates the design, which has not been run yet.
+  release started this way was v0.5.0 of youtube-smart-downloader, on 2026-12-29.
