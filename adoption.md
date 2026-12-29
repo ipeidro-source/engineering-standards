@@ -34,7 +34,7 @@ of its release.
 | Applied version | **v1.7.0** since 2026-12-29, except part of the release; adoption completed on 2026-12-26 (its decision 0001). v0.3.1 is the first release of the new process. |
 | Exception: distributed documents | `docs/PRIVACY.md`, `docs/THIRD_PARTY.md` and `docs/UNINSTALL.md` keep their names because they ship with the executable. |
 | Exception: types | mypy allows subclassing the untyped CustomTkinter classes in the four GUI modules. |
-| Pending | The rest of the release part of v1.7.0: v0.5.0 was already published with "Run workflow", but a pushed tag still starts the release workflow too. |
+| Pending | The rest of the release part of v1.7.0: v0.5.0 was already published with "Run workflow", but the workflow can still start from a pushed tag or run on an existing one, does not show the version, the commit and the changes in the job summary, and does not check at the end that the tag points to that commit. Its `docs/status.md` only mentions the tag. |
 
 ## Candidates for shared files
 
