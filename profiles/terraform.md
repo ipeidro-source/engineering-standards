@@ -13,7 +13,7 @@ the parts that are not specific to AWS still apply.
 | Style | `snake_case` in the code, without repeating the type; every variable and output has a type (variables) and a description; environment and project have `validation` and **no default** |
 | Format and types | `terraform fmt -check -recursive`, `terraform validate` |
 | Lint | TFLint with the AWS rules; `aws_resource_missing_tags` requires the four tags |
-| Security | Trivy (`trivy config`), installed with checksum; an ignored rule has its reason beside it |
+| Security | Trivy (`trivy config`), installed with checksum, with the rules of that version and the values of each environment; an ignored rule has its reason beside it |
 | Tests | `terraform test` with `mock_provider` when there is logic (conditions, loops, calculated values) |
 | Dependabot | ecosystem `terraform` + `github-actions` |
 
@@ -77,7 +77,7 @@ terraform fmt -check -recursive
 terraform init -backend=false
 terraform validate
 tflint --init && tflint
-trivy config .
+trivy config --skip-check-update --exit-code 1 --tf-vars envs/prod/terraform.tfvars .   # and dev, test
 ```
 
 ## Sources

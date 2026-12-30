@@ -2,6 +2,9 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
+# Flow logs cost money and this network is still empty. Remove the next line and enable them when
+# prod has something to protect.
+#trivy:ignore:AWS-0178
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
