@@ -33,4 +33,4 @@
      When there is a product, the CI builds it and the release publishes those files.
    - Without a workflow, as this repository does: the owner publishes the release from the GitHub
      web, which creates the tag.
-7. A merge into `main` never publishes anything.
+7. A merge into `main` never publishes or deploys anything (policies/deployment.md).

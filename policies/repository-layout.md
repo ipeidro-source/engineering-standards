@@ -26,9 +26,11 @@ Common to every repository (profile files added per language):
 │   ├── pull_request_template.md
 │   ├── ISSUE_TEMPLATE/{bug.yml,feature.yml,tech-debt.yml,config.yml}
 │   └── workflows/{ci.yml,release.yml}
+├── infrastructure/           # only if the project deploys to a cloud (policies/deployment.md)
 ├── docs/
 │   ├── architecture.md
 │   ├── claude-project.md     # instructions of the Claude project
+│   ├── deployment.md         # only if the project deploys to a cloud
 │   ├── development.md
 │   ├── product-requirements.md  # purpose, users, scope and requirements
 │   ├── roadmap-agent.md      # optional: makes the "Roadmap" mode available (policies/agents.md)

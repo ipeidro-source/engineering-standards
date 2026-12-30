@@ -120,10 +120,60 @@ jobs:
           cat rejected.log
           grep --quiet 'SHA-256 of uv' rejected.log
 
+  terraform:
+    name: Terraform template
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: templates/terraform/infrastructure/terraform
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified Terraform, TFLint and Trivy
+        working-directory: templates/terraform/tools
+        run: |
+          version=$(cat terraform/version)
+          curl --fail --silent --show-error --location --output-dir "$RUNNER_TEMP" --remote-name \
+            "https://releases.hashicorp.com/terraform/${version}/terraform_${version}_linux_amd64.zip"
+          curl --fail --silent --show-error --location --output-dir "$RUNNER_TEMP" --remote-name \
+            "https://github.com/terraform-linters/tflint/releases/download/v$(cat tflint/version)/tflint_linux_amd64.zip"
+          trivy=$(cat trivy/version)
+          curl --fail --silent --show-error --location --output-dir "$RUNNER_TEMP" --remote-name \
+            "https://github.com/aquasecurity/trivy/releases/download/v${trivy}/trivy_${trivy}_Linux-64bit.tar.gz"
+          cat terraform/SHA256SUMS tflint/SHA256SUMS trivy/SHA256SUMS > "$RUNNER_TEMP/SHA256SUMS"
+          cd "$RUNNER_TEMP"
+          sha256sum --check --strict SHA256SUMS
+          mkdir bin
+          unzip -q "terraform_${version}_linux_amd64.zip" terraform -d bin
+          unzip -q tflint_linux_amd64.zip -d bin
+          tar -xzf "trivy_${trivy}_Linux-64bit.tar.gz" -C bin trivy
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Check the format
+        run: terraform fmt -check -recursive
+      - name: Validate without cloud access
+        run: |
+          terraform init -backend=false -lockfile=readonly
+          terraform validate
+          terraform test
+      - name: Lint, including the mandatory tags
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tflint --init
+          tflint
+      - name: Check the security with the rules of the pinned Trivy
+        run: |
+          for environment in dev test prod; do
+            trivy config --skip-check-update --exit-code 1 --tf-vars "envs/$environment/terraform.tfvars" .
+          done
+
   ci-result:
     name: CI result
     if: ${{ always() }}
-    needs: [docs, workflows, shared, bootstrap]
+    needs: [docs, workflows, shared, bootstrap, terraform]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

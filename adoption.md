@@ -17,6 +17,7 @@ of its release.
 | Exception: terminal | `scripts/dev-env.sh` prepares each bash terminal instead of the PATH entry in `settings.json`. It checks the environment before each uv command and keeps the worktrees of several agents apart. Linux only, so it is not a candidate for the other repositories. |
 | Exception: debugging | No `launch.json`: it is a CLI whose commands need arguments and a database. |
 | Exception: roadmap agent | `docs/roadmap-agent.md` is a Spanish translation, adapted: a milestone can end without a release, and the check of the Git identity as one more merge condition. GitHub does not enforce the Pull Request or `CI result` here, so in the "Roadmap" mode a merge depends only on the agent. |
+| Pending: cloud deployment | Its first Terraform code predates `policies/deployment.md`. To align before the first deployment. |
 | Strengths to keep | Checksum-verified tools, `.python-version`, SHA-pinned Actions, MkDocs offline artifact, Git identity check. |
 
 ## media-track-forge (public)
