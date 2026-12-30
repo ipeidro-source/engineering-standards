@@ -108,6 +108,8 @@ Who writes the Change sets `change:proposed`. Who receives the owner's approval 
 ## 9. Dependencies and releases
 New dependencies need justification. No unrequested upgrades; Dependabot PRs follow normal review. Only the owner starts a release, by hand, with the release workflow on `main`; it creates the tag after a green CI. Published artifacts are the ones CI tested.
 
+**Cloud deployment** (only if the project deploys; `docs/deployment.md` has the details): infrastructure is always code, with the environments `dev`, `test` and `prod`, the names `<project>-<environment>-<component>` and the tags `Project`, `Environment`, `Component` and `ManagedBy`. Only the owner starts a deployment to `test` or `prod`. An agent starts one to `dev` only if the owner asked for it in that development. Never apply changes from a PC or the web console, and never deploy on a merge.
+
 ## 10. Security and privacy
 Apply this policy to private and public repositories alike. Publish only the minimum technical information needed for reproducibility, maintenance and review.
 

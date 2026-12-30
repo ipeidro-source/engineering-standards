@@ -9,9 +9,9 @@ AWS.
 1. **Everything that the provider allows is created, changed and deleted with code** in
    `infrastructure/`. The web console is only for reading. An urgent manual fix is moved to the
    code, or undone, before the next deployment.
-2. The only manual steps are the ones that cannot be code: creating the account, its billing data,
-   and the first run of the bootstrap (state storage and deployment identity). They are written
-   in `docs/deployment.md`.
+2. The only manual steps are the ones that cannot be code or happen once for each account: creating it,
+   its billing data, activating the cost tags and the first run of the bootstrap (state storage
+   and deployment identity). They are written in `docs/deployment.md`.
 
 ## Environments
 
@@ -52,7 +52,8 @@ AWS.
     | `Component` | What the resource is for: `network`, `compute`, `database`, `storage`, `observability`, `security`, `deployment`, or a part of the product such as `worker` | Which part costs the most? |
     | `ManagedBy` | `terraform`, or the tool that created it | Was it created by hand? |
 
-    The values of `Component` that a project uses are a closed list in its code. Tags never have
+    The values of `Component` that a project uses are a closed list in
+    `docs/deployment.md`. Tags never have
     personal data, secrets or account identifiers.
 11. Where a provider has no tags, the name and one project per environment do the same job.
 12. Each account has a **budget with an alert** before its first resource, defined in code. The PR that
@@ -70,7 +71,8 @@ AWS.
     that development. Nobody applies changes from a PC, except in the bootstrap.
 16. The workflow checks, before it changes anything, that the version is one that the environment
     accepts (point 3). `prod` also requires a successful deployment of that version in `test`.
-17. The files deployed are the ones that the release published, never rebuilt. An image is
+17. In `test` and `prod`, the files deployed are the ones that the release published, never rebuilt. In
+    `dev`, they are built from the chosen commit. An image is
     identified by its digest, not by a tag that can move. The infrastructure code is the one of
     that same version.
 18. An `apply` calculates the plan and applies exactly that plan. In `test` and `prod` it **stops if
@@ -90,8 +92,8 @@ AWS.
     code, the values files, the state, the outputs or the logs.
 23. Storage and databases are private and encrypted. Anything reachable from the Internet is
     explicit in the code and has a reason.
-24. Account identifiers, state locations and private domains are GitHub variables or secrets, never
-    files (policies/security-privacy.md). Logs and files of a run in a public repository are
+24. Account identifiers, state locations and private domains are GitHub secrets, never files or GitHub
+    variables, which the logs do not hide (policies/security-privacy.md). Logs and files of a run in a public repository are
     public too: show only the action and the address of each resource, and never upload a plan or
     a state.
 

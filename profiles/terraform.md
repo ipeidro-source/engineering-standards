@@ -25,7 +25,7 @@ Everything in this table runs in CI without cloud credentials (`terraform init -
   state for each environment, with the key `<project>-<environment>/terraform.tfstate`.
 - Lock with `use_lockfile = true`. DynamoDB is deprecated for this.
 - No Terraform workspaces for the environments: it is easy to apply to the wrong one.
-- The name of the bucket is given in `terraform init -backend-config`, from a GitHub variable.
+- The name of the bucket is given in `terraform init -backend-config`, from a GitHub secret.
 - The state can contain secrets in plain text. Only the role of the environment and the owner read it.
   Use ephemeral values and write-only arguments for secrets, so that they do not reach it.
 - Changes of address use `moved` blocks, and existing resources `import` blocks. No manual
@@ -36,17 +36,17 @@ Everything in this table runs in CI without cloud credentials (`terraform init -
 - **Accounts**: AWS Organizations, with a management account without workloads and three more,
   one for each environment: `<project>-dev`, `<project>-test` and `<project>-prod`. Root user with MFA and without access keys. The owner enters with IAM
   Identity Center.
-- **Wrong account**: `allowed_account_ids` in the provider, from a GitHub variable.
+- **Wrong account**: `allowed_account_ids` in the provider, from a GitHub secret.
 - **Region**: one, in a variable. Availability zones come from the `aws_availability_zones` data source,
   never written by hand.
 - **Tags**: `Project`, `Environment` and `ManagedBy` in `default_tags`; `Component` in each resource, and
   `Name` where the console uses it. `default_tags` does not reach what other services create: Auto
   Scaling groups need `tag` blocks with `propagate_at_launch`, launch templates need
   `tag_specifications`, and ECS services need `propagate_tags`.
-- **Costs**: activate `Project`, `Environment` and `Component` as cost allocation tags in the management
-  account, with `aws_ce_cost_allocation_tag`. They appear up to 24 hours after their first use, so do it
-  in the first deployment. Some costs, such as part of the data transfer, have no tags: review
-  them by account.
+- **Costs**: the owner activates `Project`, `Environment` and `Component` as cost allocation tags in the
+  billing console of the management account. The keys can take up to 24 hours to appear there after
+  their first use, so do it the day after the first deployment. Some costs, such as part of the
+  data transfer, have no tags: review them by account.
 - **Network**: the default VPC is not used. No SSH open to the Internet; use Session Manager. Check the
   fixed cost of NAT gateways, load balancers and public IPv4 addresses before adding them.
 - **OIDC**: the trust policy of each role checks `aud` (`sts.amazonaws.com`) and the exact `sub`, without
@@ -62,8 +62,11 @@ They are called `dev`, `test` and `prod`, because they are already inside the pr
 accept `main`. `prod` has the owner as required reviewer in public repositories.
 
 Private repositories on GitHub Free have no required reviewers, environment secrets or branch rules. There
-the roles accept only `ref:refs/heads/main` in `sub`, and points 15 to 18 of the policy are the
-control. It is an exception in `adoption.md`, because GitHub does not enforce who deploys to `prod`.
+the roles accept only `ref:refs/heads/main` in `sub`, so any job on `main` with `id-token: write` could
+use the role of any environment, `prod` included. `deploy.yml` is then the only workflow with that
+permission, and points 15 to 18 of the policy are the control. It is an exception in `adoption.md`:
+GitHub enforces neither who deploys to `prod` nor the separation of the roles. GitHub Pro solves the
+second part, with environments that only accept `main`.
 
 ## Canonical commands
 
