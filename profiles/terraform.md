@@ -33,8 +33,8 @@ Everything in this table runs in CI without cloud credentials (`terraform init -
 
 ## AWS
 
-- **Accounts**: AWS Organizations, with a management account without workloads, one account for `dev` and
-  `test`, and another for `prod`. Root user with MFA and without access keys. The owner enters with IAM
+- **Accounts**: AWS Organizations, with a management account without workloads and three more,
+  one for each environment: `<project>-dev`, `<project>-test` and `<project>-prod`. Root user with MFA and without access keys. The owner enters with IAM
   Identity Center.
 - **Wrong account**: `allowed_account_ids` in the provider, from a GitHub variable.
 - **Region**: one, in a variable. Availability zones come from the `aws_availability_zones` data source,

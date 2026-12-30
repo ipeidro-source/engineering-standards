@@ -28,8 +28,8 @@ AWS.
    All three are defined from the start, but one that is not in use does not have to be running.
 5. They share nothing: each one has its own state, secrets, data and permissions. `prod` data is
    never copied to `dev` or `test`; use synthetic data.
-6. `prod` is in a different account from `dev` and `test` when the provider has accounts. If not, it
-   is in a different project of the provider. One account for all is an exception in `adoption.md`.
+6. Each environment has **its own account** when the provider has accounts: three in total. If not,
+   its own project of the provider. Sharing an account is an exception in `adoption.md`.
 
 ## Names
 

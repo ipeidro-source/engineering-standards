@@ -17,8 +17,8 @@ costs.
 - The suffix goes after the project (`my-app-dev-network`), so that a list sorted by name groups
   each deployment.
 - Only a published release reaches `test` and `prod`, always started by the owner.
-- `prod` has its own AWS account. AWS Organizations does not charge for accounts, and an error in `dev`
-  cannot reach `prod`.
+- Each environment has its own AWS account. AWS Organizations does not charge for accounts, an error in
+  one environment cannot reach another, and the cost without tags is also separated by environment.
 - Terraform, because the owner already uses it, with one code for the three environments and one file of
   values for each one.
 
